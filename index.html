@@ -977,13 +977,14 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(12, 10, 9, 0.92);
+      background: rgba(12, 10, 9, 0.94);
       z-index: 2000;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
       color: #F4EFE6;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .lightbox.open { display: flex; }
@@ -993,26 +994,96 @@
       top: 0;
       left: 0;
       right: 0;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(180deg, rgba(0,0,0,0.7), transparent);
-      z-index: 2;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(180deg, rgba(12, 10, 9, 0.88), rgba(12, 10, 9, 0.45) 75%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10;
     }
 
-    .lb-actions { display: flex; align-items: center; gap: 10px; }
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lb-zoom-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .lb-zoom-btn {
+      min-width: 32px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease, opacity 0.16s ease;
+    }
+    .lb-zoom-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+    .lb-zoom-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .lb-zoom-readout {
+      min-width: 52px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      color: #F4EFE6;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease;
+    }
+    .lb-zoom-readout:hover { background: rgba(255, 255, 255, 0.18); }
 
     .lb-btn {
-      padding: 6px 12px;
+      height: 32px;
+      padding: 0 12px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.14);
+      background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
       font-size: 0.82rem;
-      border: 1px solid rgba(255,255,255,0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.16s ease, opacity 0.16s ease;
     }
-    .lb-btn:hover { background: rgba(255,255,255,0.26); text-decoration: none; }
+    .lb-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.26); text-decoration: none; }
+    .lb-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .lb-close-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
 
     .lb-stage {
       position: relative;
@@ -1021,8 +1092,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: auto;
-      padding: 54px 48px 18px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      padding: 64px 56px 16px;
     }
 
     .lb-img {
@@ -1030,16 +1104,22 @@
       max-height: 76vh;
       object-fit: contain;
       border-radius: 4px;
-      transition: transform 0.25s ease;
+      transform: translate3d(0px, 0px, 0px) scale(1);
+      transform-origin: center center;
+      will-change: transform;
       cursor: zoom-in;
+      -webkit-user-drag: none;
+      user-select: none;
+      transition: transform 0.18s ease-out;
     }
 
-    .lb-img.zoomed {
-      max-width: none;
-      max-height: none;
-      transform: scale(1.35);
-      transform-origin: center center;
-      cursor: zoom-out;
+    .lb-img.is-dragging {
+      transition: none !important;
+      cursor: grabbing !important;
+    }
+
+    .lb-img.is-pannable {
+      cursor: grab;
     }
 
     .lb-nav {
@@ -1049,31 +1129,53 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.16);
+      background: rgba(18, 15, 13, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       color: #FFF;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 3;
+      z-index: 12;
+      transition: background 0.16s ease;
     }
-    .lb-nav:hover { background: rgba(255,255,255,0.3); }
+    .lb-nav:hover { background: rgba(255, 255, 255, 0.28); }
     .lb-prev { left: 16px; }
     .lb-next { right: 16px; }
+
+    .lb-footer {
+      width: 100%;
+      max-width: 920px;
+      padding: 8px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 10;
+    }
 
     .lb-caption {
       max-width: 820px;
       text-align: center;
       font-size: 0.92rem;
-      line-height: 1.6;
-      padding: 10px 16px 14px;
+      line-height: 1.55;
       color: #EAE2D5;
+    }
+    .lb-caption:empty { display: none; }
+
+    .lb-hint {
+      font-size: 0.74rem;
+      color: rgba(234, 226, 213, 0.72);
+      letter-spacing: 0.03em;
+      text-align: center;
     }
 
     /* 頁尾 */
     .site-footer {
+      width: 100%;
       border-top: 1px solid var(--border);
-      padding: 28px 32px 36px;
       background: var(--bg-soft);
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -1081,8 +1183,10 @@
     }
 
     .footer-inner {
+      width: 100%;
       max-width: 980px;
       margin: 0 auto;
+      padding: 28px 32px 36px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1107,9 +1211,15 @@
       .main-wrap { margin-left: 0; padding-top: 58px; }
       .utility-bar { padding: 10px 16px; }
       .content-container { padding: 24px 16px 48px; }
+      .footer-inner { padding: 24px 16px 32px; }
       .thanks-card { grid-template-columns: 1fr; }
-      .lb-stage { padding: 54px 12px 12px; }
-      .lb-nav { width: 36px; height: 36px; font-size: 1.1rem; }
+      .lb-topbar { padding: 10px 12px; }
+      .lb-stage { padding: 64px 12px 12px; }
+      .lb-nav { width: 38px; height: 38px; font-size: 1.2rem; }
+    }
+
+    @media (max-width: 560px) {
+      .lb-stage { padding: 98px 8px 12px; }
     }
   </style>
 </head>
@@ -1187,22 +1297,30 @@
     </div>
   </div>
 
-  <!-- Lightbox 無障礙燈箱 -->
+  <!-- Lightbox 無障礙燈箱（支援 ＋／－ 縮放、滾輪、雙指捏合與拖曳檢視） -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片檢視燈箱">
     <div class="lb-topbar">
-      <span id="lbCounter" style="font-size:0.84rem; color:#EAE2D5;"></span>
+      <span id="lbCounter" style="font-size:0.84rem; color:#EAE2D5; font-variant-numeric:tabular-nums;"></span>
       <div class="lb-actions">
-        <button type="button" class="lb-btn" id="lbZoomBtn">放大檢視</button>
+        <div class="lb-zoom-group" role="group" aria-label="縮放控制">
+          <button type="button" class="lb-zoom-btn" id="lbZoomOutBtn" aria-label="縮小">－</button>
+          <button type="button" class="lb-zoom-readout" id="lbZoomResetReadout" title="點擊回到 100%">100%</button>
+          <button type="button" class="lb-zoom-btn" id="lbZoomInBtn" aria-label="放大">＋</button>
+        </div>
+        <button type="button" class="lb-btn" id="lbResetBtn" aria-label="重置縮放與位置">重置</button>
         <a class="lb-btn" id="lbOpenOrig" href="#" target="_blank" rel="noopener noreferrer">開啟原圖 ↗</a>
-        <button type="button" class="lb-btn" id="lbCloseBtn">關閉 (Esc)</button>
+        <button type="button" class="lb-btn lb-close-btn" id="lbCloseBtn" aria-label="關閉燈箱">×</button>
       </div>
     </div>
-    <div class="lb-stage">
+    <div class="lb-stage" id="lbStage">
       <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="上一張">‹</button>
-      <img class="lb-img" id="lbImg" src="" alt="" />
+      <img class="lb-img" id="lbImg" src="" alt="" draggable="false" />
       <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="下一張">›</button>
     </div>
-    <div class="lb-caption" id="lbCaption"></div>
+    <div class="lb-footer">
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="lb-hint">滾輪或 ＋／－ 縮放・拖曳檢視・雙擊放大・0 重置</div>
+    </div>
   </div>
 
   <script>
@@ -2553,14 +2671,121 @@
       }
 
       /* ===================================================================
-         Lightbox 控制
+         Lightbox 控制（＋／－ 縮放、滾輪以指標為中心、雙指捏合、拖曳與邊界限制）
          =================================================================== */
       const lb = document.getElementById('lightbox');
+      const lbStage = document.getElementById('lbStage');
       const lbImg = document.getElementById('lbImg');
       const lbCaption = document.getElementById('lbCaption');
       const lbCounter = document.getElementById('lbCounter');
       const lbOpenOrig = document.getElementById('lbOpenOrig');
-      const lbZoomBtn = document.getElementById('lbZoomBtn');
+      const lbZoomOutBtn = document.getElementById('lbZoomOutBtn');
+      const lbZoomInBtn = document.getElementById('lbZoomInBtn');
+      const lbZoomResetReadout = document.getElementById('lbZoomResetReadout');
+      const lbResetBtn = document.getElementById('lbResetBtn');
+
+      const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5];
+      const MIN_ZOOM = ZOOM_STEPS[0];
+      const MAX_ZOOM = ZOOM_STEPS[ZOOM_STEPS.length - 1];
+
+      const lbState = {
+        scale: 1,
+        tx: 0,
+        ty: 0,
+        dragging: false,
+        dragMoved: false,
+        lastTapTime: 0,
+        pointers: new Map(),
+        pinchStartDist: 0,
+        pinchStartScale: 1
+      };
+
+      function getStageMetrics() {
+        const sr = lbStage.getBoundingClientRect();
+        return { sw: sr.width || window.innerWidth, sh: sr.height || window.innerHeight, cx: sr.left + sr.width / 2, cy: sr.top + sr.height / 2 };
+      }
+
+      // 針對原尺寸很小的老照片或剪報，在 100% 時溫和放大顯示，避免一開始太小
+      function fitSmallImage() {
+        const nw = lbImg.naturalWidth;
+        const nh = lbImg.naturalHeight;
+        lbImg.style.width = '';
+        lbImg.style.height = '';
+        if (!nw || !nh) return;
+        const { sw } = getStageMetrics();
+        if (nw < 460 && nh < 460) {
+          const targetW = Math.round(Math.min(nw * 1.8, sw * 0.88));
+          lbImg.style.width = targetW + 'px';
+        }
+      }
+
+      // 限制拖曳邊界，避免圖片被完全拖離可視區域
+      function clampPan(tx, ty, scale) {
+        if (scale <= 1) return { tx: 0, ty: 0 };
+        const { sw, sh } = getStageMetrics();
+        const bw = lbImg.offsetWidth || 0;
+        const bh = lbImg.offsetHeight || 0;
+        const maxX = Math.max(0, (bw * scale - sw * 0.45) / 2);
+        const maxY = Math.max(0, (bh * scale - sh * 0.45) / 2);
+        return {
+          tx: Math.max(-maxX, Math.min(maxX, tx)),
+          ty: Math.max(-maxY, Math.min(maxY, ty))
+        };
+      }
+
+      function applyTransform(animate = true) {
+        const clamped = clampPan(lbState.tx, lbState.ty, lbState.scale);
+        lbState.tx = clamped.tx;
+        lbState.ty = clamped.ty;
+
+        lbImg.classList.toggle('is-dragging', !animate);
+        lbImg.classList.toggle('is-pannable', lbState.scale > 1 && animate);
+        lbImg.style.transform = `translate3d(${lbState.tx}px, ${lbState.ty}px, 0) scale(${lbState.scale})`;
+
+        const pct = Math.round(lbState.scale * 100);
+        lbZoomResetReadout.textContent = pct + '%';
+        lbZoomOutBtn.disabled = lbState.scale <= MIN_ZOOM + 0.001;
+        lbZoomInBtn.disabled = lbState.scale >= MAX_ZOOM - 0.001;
+        const isDefault = Math.abs(lbState.scale - 1) < 0.001 && Math.abs(lbState.tx) < 1 && Math.abs(lbState.ty) < 1;
+        lbResetBtn.disabled = isDefault;
+      }
+
+      function resetView(animate = true) {
+        lbState.scale = 1;
+        lbState.tx = 0;
+        lbState.ty = 0;
+        applyTransform(animate);
+      }
+
+      function setZoom(nextScale, focalX, focalY, animate = true) {
+        const target = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextScale));
+        if (Math.abs(target - lbState.scale) < 0.001) return;
+
+        if (focalX != null && focalY != null && target > 1) {
+          const { cx, cy } = getStageMetrics();
+          const ox = focalX - cx;
+          const oy = focalY - cy;
+          const ratio = target / lbState.scale;
+          lbState.tx = ox - (ox - lbState.tx) * ratio;
+          lbState.ty = oy - (oy - lbState.ty) * ratio;
+        } else if (target <= 1) {
+          lbState.tx = 0;
+          lbState.ty = 0;
+        }
+        lbState.scale = target;
+        applyTransform(animate);
+      }
+
+      function stepZoom(dir) {
+        const cur = lbState.scale;
+        if (dir > 0) {
+          const next = ZOOM_STEPS.find(s => s > cur + 0.01);
+          setZoom(next != null ? next : MAX_ZOOM, null, null, true);
+        } else {
+          const prev = [...ZOOM_STEPS].reverse().find(s => s < cur - 0.01);
+          setZoom(prev != null ? prev : MIN_ZOOM, null, null, true);
+        }
+      }
 
       function openLightbox(groupKey, idx) {
         const list = GALLERIES[groupKey];
@@ -2575,18 +2800,34 @@
       function updateLightbox() {
         const it = currentLightboxList[currentLightboxIndex];
         const url = asset(it.full || it.thumb);
-        lbImg.classList.remove('zoomed');
-        lbZoomBtn.textContent = '放大檢視';
+        lbState.pointers.clear();
+        lbState.dragging = false;
+        lbState.dragMoved = false;
+        lbImg.style.width = '';
+        lbImg.style.height = '';
         lbImg.src = url;
         lbImg.alt = it.caption || '';
         lbCaption.textContent = it.caption || '';
         lbCounter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxList.length}`;
         lbOpenOrig.href = url;
+        resetView(false);
+        if (lbImg.complete && lbImg.naturalWidth) {
+          fitSmallImage();
+          applyTransform(true);
+        }
       }
+
+      lbImg.addEventListener('load', () => {
+        if (!lb.classList.contains('open')) return;
+        fitSmallImage();
+        applyTransform(false);
+      });
 
       function closeLightbox() {
         lb.classList.remove('open');
         document.body.style.overflow = '';
+        lbState.pointers.clear();
+        lbState.dragging = false;
       }
 
       function stepLightbox(delta) {
@@ -2596,23 +2837,121 @@
       }
 
       document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
-      document.getElementById('lbPrevBtn').addEventListener('click', () => stepLightbox(-1));
-      document.getElementById('lbNextBtn').addEventListener('click', () => stepLightbox(1));
-      lbZoomBtn.addEventListener('click', () => {
-        const z = lbImg.classList.toggle('zoomed');
-        lbZoomBtn.textContent = z ? '縮小還原' : '放大檢視';
-      });
-      lbImg.addEventListener('click', () => lbZoomBtn.click());
-      lb.addEventListener('click', (e) => {
-        if (e.target === lb || e.target.classList.contains('lb-stage')) closeLightbox();
+      document.getElementById('lbPrevBtn').addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+      document.getElementById('lbNextBtn').addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+      lbZoomOutBtn.addEventListener('click', () => stepZoom(-1));
+      lbZoomInBtn.addEventListener('click', () => stepZoom(1));
+      lbZoomResetReadout.addEventListener('click', () => resetView(true));
+      lbResetBtn.addEventListener('click', () => resetView(true));
+
+      // 滾輪以滑鼠指標為中心縮放
+      lbStage.addEventListener('wheel', (e) => {
+        if (!lb.classList.contains('open')) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+        setZoom(lbState.scale * factor, e.clientX, e.clientY, true);
+      }, { passive: false });
+
+      // Pointer Events：拖曳移動（Pan）與雙指捏合縮放（Pinch-to-Zoom）
+      function getPointerDist() {
+        const pts = Array.from(lbState.pointers.values());
+        if (pts.length < 2) return 0;
+        const dx = pts[0].x - pts[1].x;
+        const dy = pts[0].y - pts[1].y;
+        return Math.hypot(dx, dy);
+      }
+
+      lbStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.lb-nav')) return;
+        // 在 setPointerCapture 之前先記錄實際按下的目標，避免 pointerup 時 e.target 被重導向為 lbStage
+        lbState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, downTarget: e.target });
+        try { lbStage.setPointerCapture(e.pointerId); } catch (_) {}
+
+        if (lbState.pointers.size === 2) {
+          lbState.dragging = false;
+          lbState.pinchStartDist = getPointerDist();
+          lbState.pinchStartScale = lbState.scale;
+        } else if (lbState.pointers.size === 1) {
+          lbState.dragging = lbState.scale > 1;
+          lbState.dragMoved = false;
+          if (lbState.dragging) lbImg.classList.add('is-dragging');
+        }
       });
 
-      // 燈箱鍵盤操作（Esc 關閉、左右鍵切換圖片）
+      lbStage.addEventListener('pointermove', (e) => {
+        if (!lbState.pointers.has(e.pointerId)) return;
+        const prev = lbState.pointers.get(e.pointerId);
+        const dx = e.clientX - prev.x;
+        const dy = e.clientY - prev.y;
+        prev.x = e.clientX;
+        prev.y = e.clientY;
+
+        if (Math.hypot(e.clientX - prev.startX, e.clientY - prev.startY) > 5) {
+          lbState.dragMoved = true;
+        }
+
+        if (lbState.pointers.size === 2 && lbState.pinchStartDist > 0) {
+          const pts = Array.from(lbState.pointers.values());
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          const dist = getPointerDist();
+          setZoom(lbState.pinchStartScale * (dist / lbState.pinchStartDist), midX, midY, false);
+        } else if (lbState.dragging && lbState.scale > 1) {
+          lbState.tx += dx;
+          lbState.ty += dy;
+          applyTransform(false);
+        }
+      });
+
+      function onPointerEnd(e) {
+        if (!lbState.pointers.has(e.pointerId)) return;
+        const ptr = lbState.pointers.get(e.pointerId);
+        const wasMoved = lbState.dragMoved;
+        lbState.pointers.delete(e.pointerId);
+        if (lbState.pointers.size < 2) lbState.pinchStartDist = 0;
+
+        if (lbState.pointers.size === 0) {
+          lbState.dragging = false;
+          lbImg.classList.remove('is-dragging');
+          applyTransform(true);
+
+          if (!wasMoved) {
+            if (ptr.downTarget === lbStage) {
+              closeLightbox();
+              return;
+            }
+            if (ptr.downTarget === lbImg) {
+              const now = Date.now();
+              if (now - lbState.lastTapTime < 280) {
+                lbState.lastTapTime = 0;
+                if (Math.abs(lbState.scale - 1) < 0.05) {
+                  setZoom(2, e.clientX, e.clientY, true);
+                } else {
+                  resetView(true);
+                }
+              } else {
+                lbState.lastTapTime = now;
+              }
+            }
+          }
+        }
+      }
+
+      lbStage.addEventListener('pointerup', onPointerEnd);
+      lbStage.addEventListener('pointercancel', onPointerEnd);
+
+      // 燈箱鍵盤操作（Esc 關閉、左右鍵切換、+/= 放大、-/_ 縮小、0 重置）
       document.addEventListener('keydown', (e) => {
         if (!lb.classList.contains('open')) return;
         if (e.key === 'Escape') closeLightbox();
         else if (e.key === 'ArrowLeft') stepLightbox(-1);
         else if (e.key === 'ArrowRight') stepLightbox(1);
+        else if (e.key === '+' || e.key === '=') { e.preventDefault(); stepZoom(1); }
+        else if (e.key === '-' || e.key === '_') { e.preventDefault(); stepZoom(-1); }
+        else if (e.key === '0') { e.preventDefault(); resetView(true); }
+      });
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLightbox();
       });
 
       // 全站即時搜尋
