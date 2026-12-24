@@ -1577,9 +1577,9 @@
         ].filter(Boolean);
         const wrapCls = options.matte ? 'photo-thumb-wrap matte' : 'photo-thumb-wrap';
         return `
-          <button type="button" class="photo-card" data-lb-group="${esc(galleryKey)}" data-lb-idx="${idx}" aria-label="檢視圖片：${esc(item.caption || '')}">
+          <button type="button" class="photo-card" data-lb-group="${esc(galleryKey)}" data-lb-idx="${idx}" aria-label="${item.caption ? '檢視圖片：' + esc(item.caption) : '放大檢視圖片'}">
             <div class="${wrapCls}">
-              <img src="${thumbUrl}" alt="${esc(item.caption || item.full)}" loading="lazy"
+              <img src="${thumbUrl}" alt="${esc(item.caption || '典藏圖片')}" loading="lazy"
                    data-fallbacks="${esc(fbUrls.join(','))}"
                    onerror="handleImgFallback(this)" />
             </div>
@@ -1704,7 +1704,7 @@
             </div>
           `;
         } else if (activeTab[0] === 'xu') {
-          GALLERIES['01_xu'] = [{ thumb: '92dpi.jpg', full: '92dpi.jpg', caption: '92dpi.jpg' }];
+          GALLERIES['01_xu'] = [{ thumb: '92dpi.jpg', full: '92dpi.jpg', caption: '' }];
           body = `
             <div class="card article-body">
               <h2 class="serif" style="margin-bottom:8px;">徐耀堂</h2>
@@ -1818,7 +1818,7 @@
             </div>
           `;
         } else if (activeTab[0] === 'edu') {
-          GALLERIES['03_edu'] = [{ thumb: '04-1.jpg', full: '04-1.jpg', caption: '04-1.jpg' }];
+          GALLERIES['03_edu'] = [{ thumb: '04-1.jpg', full: '04-1.jpg', caption: '' }];
           body = `
             <div class="card article-body">
               <h3>（1）嚴格的教育方式：</h3>
@@ -1966,7 +1966,7 @@
             </div>
           `;
         } else if (activeTab[0] === 'hfu') {
-          GALLERIES['04_5'] = [{ thumb: '04-5-1mapguide.gif', full: '04-5-1mapguide.gif', caption: '華梵大學（04-5-1mapguide.gif）' }];
+          GALLERIES['04_5'] = [{ thumb: '04-5-1mapguide.gif', full: '04-5-1mapguide.gif', caption: '' }];
           body = `
             <div class="card">
               <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">華梵大學網址 <a href="http://www.hfu.edu.tw/" target="_blank" rel="noopener noreferrer">http://www.hfu.edu.tw/</a></p>
@@ -2025,8 +2025,8 @@
         let body = '';
         if (activeTab[0] === 'speech') {
           GALLERIES['07_sp'] = [
-            { thumb: '06/06-02_tm.jpg', full: '06/06-02.jpg', caption: '06/06-02.jpg' },
-            { thumb: '06/40_tm.jpg', full: '06/40.jpg', caption: '06/40.jpg' }
+            { thumb: '06/06-02_tm.jpg', full: '06/06-02.jpg', caption: '' },
+            { thumb: '06/40_tm.jpg', full: '06/40.jpg', caption: '' }
           ];
           body = `
             <div class="card article-body">
@@ -2080,9 +2080,9 @@
           { thumb: 'photo/02.jpg', full: 'photo/02.jpg', caption: '第二任校長 陳鸞嬌' },
           { thumb: 'photo/03.jpg', full: 'photo/03.jpg', caption: '第三任校長 張瑞寶' },
           { thumb: 'photo/04.jpg', full: 'photo/04.jpg', caption: '現任校長 陳百川' },
-          { thumb: '06/06-03_tm.jpg', full: '06/06-03.jpg', caption: '06/06-03.jpg' },
-          { thumb: '06/06-12_tm.jpg', full: '06/06-12.jpg', caption: '06/06-12.jpg' },
-          { thumb: 'thank_tm.JPG', full: 'thank_tm.JPG', caption: 'thank_tm.JPG' }
+          { thumb: '06/06-03_tm.jpg', full: '06/06-03.jpg', caption: '' },
+          { thumb: '06/06-12_tm.jpg', full: '06/06-12.jpg', caption: '' },
+          { thumb: 'thank_tm.JPG', full: 'thank_tm.JPG', caption: '' }
         ];
         return `
           ${renderPageHeader('08 · PRINCIPALS TRIBUTE', '08 歷任校長感恩詞', '08principal.htm')}
@@ -2348,19 +2348,19 @@
       }
 
       function renderNarrative() {
-        GALLERIES['nar_top'] = [{ thumb: 'top.jpg', full: 'top.jpg', caption: 'top.jpg' }];
+        GALLERIES['nar_top'] = [{ thumb: 'top.jpg', full: 'top.jpg', caption: '' }];
         GALLERIES['nar_inline'] = [
-          { thumb: '01life/01life-06-2.jpg', full: '01life/01life-06-2.jpg', caption: '01life/01life-06-2.jpg' },
-          { thumb: '06/06-05-2.jpg', full: '06/06-05-2.jpg', caption: '06/06-05-2.jpg' },
-          { thumb: '10-2/DSCF0049-2.JPG', full: '10-2/DSCF0049-2.JPG', caption: '10-2/DSCF0049-2.JPG' },
-          { thumb: 'DSCF0009-2.JPG', full: 'DSCF0009-2.JPG', caption: 'DSCF0009-2.JPG' },
-          { thumb: '0001-2.jpg', full: '0001-2.jpg', caption: '0001-2.jpg' },
-          { thumb: '39.jpg', full: '39.jpg', caption: '39.jpg' }
+          { thumb: '01life/01life-06-2.jpg', full: '01life/01life-06-2.jpg', caption: '' },
+          { thumb: '06/06-05-2.jpg', full: '06/06-05-2.jpg', caption: '' },
+          { thumb: '10-2/DSCF0049-2.JPG', full: '10-2/DSCF0049-2.JPG', caption: '' },
+          { thumb: 'DSCF0009-2.JPG', full: 'DSCF0009-2.JPG', caption: '' },
+          { thumb: '0001-2.jpg', full: '0001-2.jpg', caption: '' },
+          { thumb: '39.jpg', full: '39.jpg', caption: '' }
         ];
         GALLERIES['nar_cards'] = [
           { thumb: '07/1_tm.jpg', full: '07/1.jpg', caption: '陳筠宜' },
-          { thumb: '07/2_tm.jpg', full: '07/2.jpg', caption: '沈聖斐' },
-          { thumb: '07/4_tm.jpg', full: '07/4.jpg', caption: '陳奕豐' },
+          { thumb: '07/2_tm.jpg', full: '07/2.jpg', caption: '陳思遠' },
+          { thumb: '07/4_tm.jpg', full: '07/4.jpg', caption: '吳書宇' },
           { thumb: '07/11_tm.jpg', full: '07/11.jpg', caption: '陳奕名' }
         ];
         GALLERIES['nar_visit'] = [
