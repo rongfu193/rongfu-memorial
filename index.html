@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>平凡的偉人--周榮富｜數位典藏紀念館（2004 原檔忠實保留版）</title>
+  <meta name="description" content="獨立現代化數位典藏版，完整保留 2004 年台灣學校網界博覽會「平凡的偉人--周榮富」（榮富國小）原始文字與影音素材。" />
+
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. 設計系統與色彩變數（人文紀念館 × 數位典藏）
+       ===================================================================== */
+    :root {
+      /* 典雅書香 · 硃砂紅（單一配色） */
+      --bg-page: #F9F5EE;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #EFE8DA;
+      --bg-sidebar: #F3ECE0;
+      --bg-topbar: rgba(249, 245, 238, 0.94);
+      --text-primary: #2C2623;
+      --text-secondary: #52453C;
+      --text-muted: #6C5849;
+      --accent: #8A1C14;
+      --accent-hover: #6E150E;
+      --accent-soft: rgba(138, 28, 20, 0.10);
+      --accent-sub: #A67C52;
+      --gold: #D9A05B;
+      --gold-text: #8C6232;
+      --gold-soft: rgba(217, 160, 91, 0.16);
+      --gold-border: rgba(217, 160, 91, 0.48);
+      --border: #E0D5C5;
+      --shadow-sm: 0 2px 10px rgba(44, 38, 35, 0.05);
+      --shadow-md: 0 10px 28px rgba(44, 38, 35, 0.08);
+      --shadow-lg: 0 20px 52px rgba(44, 38, 35, 0.16);
+      --font-serif: 'Noto Serif TC', Georgia, serif;
+      --font-sans: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      --base-size: 16px;
+      --sidebar-w: 280px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --transition: 0.22s ease;
+    }
+
+    html[data-font="sm"] { --base-size: 14.5px; }
+    html[data-font="md"] { --base-size: 16px; }
+    html[data-font="lg"] { --base-size: 18px; }
+
+    /* =====================================================================
+       2. 基礎重設與共用排版
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: var(--base-size); scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    img { max-width: 100%; height: auto; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+    .serif { font-family: var(--font-serif); }
+
+    /* 佈局骨架 */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* =====================================================================
+       3. 左側固定導覽欄（桌機）與行動端抽屜
+       ===================================================================== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 900;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sidebar-brand {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    /* 校徽容器：採用淺色襯底以確保深淺色模式皆清晰，並保留備援印記樣式 */
+    .seal-logo {
+      width: 44px;
+      height: 44px;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .seal-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .seal-logo.is-fallback {
+      padding: 0;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .brand-text-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-text-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-search {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 0.85rem;
+      transition: border-color var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .nav-item-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-num {
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-text);
+      width: 22px;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 12px;
+    }
+
+    .sidebar-footer {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-sidebar);
+    }
+
+    .footer-font-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .font-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--bg-surface);
+    }
+
+    .font-btn {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--text-muted);
+    }
+
+    .font-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+      color: var(--accent);
+    }
+
+    /* 手機頂欄 */
+    .mobile-topbar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--bg-topbar);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 850;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 880;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    /* =====================================================================
+       4. 主內容區
+       ===================================================================== */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .utility-bar {
+      padding: 12px 32px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .toggle-pill.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .content-container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 32px 64px;
+      flex: 1;
+    }
+
+    /* 章節標題列 */
+    .page-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .page-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-text);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .orig-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .orig-link-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* 子頁籤 */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .sub-tab:hover {
+      border-color: var(--gold);
+      color: var(--text-primary);
+    }
+
+    .sub-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* 卡片與文章排版 */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .article-body p {
+      margin-bottom: 16px;
+      text-align: justify;
+      line-height: 1.92;
+    }
+
+    .article-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--accent);
+      margin: 22px 0 12px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .notice-banner {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+      line-height: 1.7;
+    }
+
+    /* 首頁 Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta-line {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .acrostic-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .acrostic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 20px;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      letter-spacing: 0.08em;
+    }
+
+    .acrostic-line strong {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-right: 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .hero-photo-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      box-shadow: var(--shadow-md);
+      cursor: zoom-in;
+    }
+
+    .hero-photo-frame img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .quick-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      text-align: left;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .quick-card-num {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-text);
+    }
+
+    .quick-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .quick-card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 圖庫網格 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .photo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition);
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .photo-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .photo-thumb-wrap {
+      aspect-ratio: 4 / 3;
+      background: var(--bg-soft);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-thumb-wrap.matte {
+      padding: 8px;
+      background: var(--bg-soft);
+    }
+
+    .photo-thumb-wrap.matte img {
+      object-fit: contain;
+      border-radius: 3px;
+    }
+
+    /* 中心思想（03）與生平歷程（01，日據時期除外）各分頁統一圖片容器尺寸與置中排版 */
+    .thought-gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 560px;
+      margin: 22px auto 0;
+    }
+
+    .thought-gallery .photo-card {
+      width: 100%;
+    }
+
+    .thought-gallery .photo-thumb-wrap {
+      aspect-ratio: 4 / 3;
+      padding: 12px;
+      background: var(--bg-soft);
+    }
+
+    .thought-gallery .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .photo-caption {
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      border-top: 1px solid var(--border);
+    }
+
+    .img-fallback {
+      padding: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      word-break: break-all;
+      background: var(--bg-soft);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    /* 大事年表 */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -35px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-page);
+    }
+
+    .timeline-year {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-right: 10px;
+    }
+
+    .timeline-era {
+      font-size: 0.84rem;
+      color: var(--gold-text);
+      font-weight: 700;
+    }
+
+    .timeline-event {
+      margin-top: 4px;
+      font-size: 0.96rem;
+    }
+
+    /* 感謝卡 */
+    .thanks-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .thanks-card-img {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      cursor: zoom-in;
+    }
+
+    .thanks-card-sign {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* 校長卡片與賀匾 */
+    .principal-header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .principal-avatar {
+      width: 110px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: var(--bg-soft);
+    }
+
+    .plaque-box {
+      border: 3px double var(--gold);
+      background: var(--gold-soft);
+      border-radius: var(--radius-sm);
+      padding: 20px 24px;
+      margin: 16px 0 22px;
+      font-family: var(--font-serif);
+      text-align: center;
+      line-height: 1.9;
+    }
+
+    /* 影片播放器 */
+    .video-box {
+      margin-top: 14px;
+      background: #111;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .video-box video {
+      display: block;
+      width: 100%;
+      max-height: 460px;
+      background: #000;
+    }
+
+    /* 團隊卡片 */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .team-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .team-photo {
+      aspect-ratio: 4 / 3;
+      background: var(--bg-soft);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .team-info {
+      padding: 16px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .team-role {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    /* 表格 */
+    .archive-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.9rem;
+    }
+
+    .archive-table th, .archive-table td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .archive-table th {
+      background: var(--bg-soft);
+      font-family: var(--font-serif);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    /* 搜尋結果頁 */
+    .search-result-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .search-result-card:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* Lightbox 燈箱 */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 9, 0.92);
+      z-index: 2000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #F4EFE6;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(0,0,0,0.7), transparent);
+      z-index: 2;
+    }
+
+    .lb-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lb-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255,255,255,0.22);
+      text-decoration: none;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.26); text-decoration: none; }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 54px 48px 18px;
+    }
+
+    .lb-img {
+      max-width: 92%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 4px;
+      transition: transform 0.25s ease;
+      cursor: zoom-in;
+    }
+
+    .lb-img.zoomed {
+      max-width: none;
+      max-height: none;
+      transform: scale(1.35);
+      transform-origin: center center;
+      cursor: zoom-out;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.16);
+      color: #FFF;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.3); }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
+    .lb-caption {
+      max-width: 820px;
+      text-align: center;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      padding: 10px 16px 14px;
+      color: #EAE2D5;
+    }
+
+    /* 頁尾 */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 32px 36px;
+      background: var(--bg-soft);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* RWD */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .acrostic-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+      .mobile-topbar { display: flex; }
+      .main-wrap { margin-left: 0; padding-top: 58px; }
+      .utility-bar { padding: 10px 16px; }
+      .content-container { padding: 24px 16px 48px; }
+      .thanks-card { grid-template-columns: 1fr; }
+      .lb-stage { padding: 54px 12px 12px; }
+      .lb-nav { width: 36px; height: 36px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 手機版頂部列 -->
+  <div class="mobile-topbar">
+    <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="開啟導覽選單">☰ 目錄</button>
+    <span class="serif" style="font-weight:700; font-size:0.98rem;">平凡的偉人--周榮富</span>
+    <span style="width:62px;" aria-hidden="true"></span>
+  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- 左側固定導覽欄 -->
+    <aside class="sidebar" id="sidebar" aria-label="主導覽選單">
+      <div class="sidebar-brand" id="brandHomeBtn" role="button" tabindex="0">
+        <!-- 榮富國小校徽（讀取專案根目錄 ./logo.png，若載入失敗自動退回原本的「榮」字印記） -->
+        <div class="seal-logo">
+          <img
+            src="./logo.png"
+            alt="榮富國小校徽"
+            onerror="this.parentElement.classList.add('is-fallback');this.parentElement.textContent='榮';"
+          />
+        </div>
+        <div>
+          <div class="brand-text-title">平凡的偉人</div>
+          <div class="brand-text-sub">周榮富 · 2004 數位典藏</div>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <div class="search-input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" class="search-input" id="globalSearchInput" placeholder="搜尋全文、圖說…" aria-label="全站即時搜尋" />
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-font-row">
+          <span class="footer-label">字體大小</span>
+          <div class="font-group" role="group" aria-label="字體大小">
+            <button type="button" class="font-btn" data-font="sm">小</button>
+            <button type="button" class="font-btn active" data-font="md">中</button>
+            <button type="button" class="font-btn" data-font="lg">大</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主內容區 -->
+    <div class="main-wrap">
+      <div class="utility-bar">
+        <span>台北縣新莊市榮富國小 · 2004 台灣學校網界博覽會典藏</span>
+      </div>
+
+      <main class="content-container" id="mainContent" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="serif" style="font-weight:700; color:var(--text-primary); font-size:0.92rem;">
+            平凡的偉人──周榮富老先生｜數位典藏網站
+          </p>
+          <p>
+            原專題：台北縣新莊市榮富國小・2004 台灣學校網界博覽會（完成於 12 月 12 日）
+          </p>
+          <div class="footer-links">
+            <a href="https://rongfu193.github.io/www/index.htm" target="_blank" rel="noopener noreferrer">瀏覽 2004 原版網站 ↗</a>
+            <a href="https://rongfu193.github.io/www/narrative.htm" target="_blank" rel="noopener noreferrer">原站簡報檔 (narrative.htm) ↗</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Lightbox 無障礙燈箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片檢視燈箱">
+    <div class="lb-topbar">
+      <span id="lbCounter" style="font-size:0.84rem; color:#EAE2D5;"></span>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" id="lbZoomBtn">放大檢視</button>
+        <a class="lb-btn" id="lbOpenOrig" href="#" target="_blank" rel="noopener noreferrer">開啟原圖 ↗</a>
+        <button type="button" class="lb-btn" id="lbCloseBtn">關閉 (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="上一張">‹</button>
+      <img class="lb-img" id="lbImg" src="" alt="" />
+      <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="下一張">›</button>
+    </div>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================================================================
+         媒體與原版網站基底路徑分離設定
+         - MEDIA_BASE：同一專案內的本地素材路徑（圖片、剪報、GIF、MP4）
+           若素材放在子資料夾（例如 assets/），只需將下方改為 "./assets/"
+         - ORIG_SITE_BASE：2004 原版網站網址（僅檢視原版頁面連結使用）
+         =================================================================== */
+      const MEDIA_BASE = "./";
+      const ORIG_SITE_BASE = "https://rongfu193.github.io/www/";
+
+      function encodeRelPath(relPath) {
+        return String(relPath)
+          .split('/')
+          .map(seg => encodeURIComponent(seg))
+          .join('/');
+      }
+      function asset(relPath) {
+        return MEDIA_BASE + encodeRelPath(relPath);
+      }
+      function origUrl(relPath) {
+        return ORIG_SITE_BASE + encodeRelPath(relPath);
+      }
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ===================================================================
+         導覽清單
+         =================================================================== */
+      const NAV_ITEMS = [
+        { id: 'home', num: '首頁', label: '首頁總覽', badge: 'main' },
+        { id: '01', num: '01', label: '生平歷程', badge: '7頁' },
+        { id: '02', num: '02', label: '大事年表', badge: '13筆' },
+        { id: '03', num: '03', label: '中心思想', badge: '5頁' },
+        { id: '04', num: '04', label: '回饋鄉里', badge: '6頁' },
+        { id: '05', num: '05', label: '周爺爺的叮嚀', badge: '' },
+        { id: '06', num: '06', label: '生活照片', badge: '24張' },
+        { id: '07', num: '07', label: '學生感恩詞', badge: '12卡' },
+        { id: '08', num: '08', label: '歷任校長感恩詞', badge: '4篇' },
+        { id: '09', num: '09', label: '生活小故事', badge: '4動畫' },
+        { id: '10', num: '10', label: '剪報資料', badge: '46張' },
+        { id: '11', num: '11', label: '舞台劇', badge: '6影72圖' },
+        { id: '12', num: '12', label: '製作團隊', badge: '8人+32圖' },
+        { id: 'divider' },
+        { id: 'narrative', num: '簡報', label: '網界博覽會簡報', badge: '2004' }
+      ];
+
+      /* ===================================================================
+         完整原檔資料（100% 忠實保留原字句與原始檔名大小寫）
+         =================================================================== */
+      const YEARS_DATA = [
+        ['1908年', '明治41年', '出生'],
+        ['1915年', '大正4年', '開始賣油條'],
+        ['1919年', '大正8年', '讀小學'],
+        ['1925年', '大正14年', '小學畢業 考取第一銀行當練習生 半工半讀'],
+        ['1931年', '昭和6年', '成淵高中夜間部畢業'],
+        ['1951年', '民國40年', '開始接觸佛教'],
+        ['1971年', '民國60年', '自一銀退休'],
+        ['1983年', '民國72', '創設「財團法人台中私立榮富慈益基金會」'],
+        ['1985年', '民國74年', '遷居至台中，專心研究佛'],
+        ['1986年', '民國75年', '至澎湖賑災'],
+        ['1988年', '民國77年', '捐五千萬給榮富國小'],
+        ['1990年', '民國79年', '成立周榮富獎助學金基金會，捐款幫助華梵大學興學'],
+        ['2002年', '民國91年', '安詳往生']
+      ];
+
+      const PHOTOS_01_4 = [
+        { thumb: '01life/01life-01_tm.jpg', full: '01life/01life-01.jpg', caption: '舊(新莊國小)1898年(明治31年)成立' },
+        { thumb: '01life/01life-02_tm.jpg', full: '01life/01life-02.jpg', caption: '50年代慈祐宮前利濟街' },
+        { thumb: '01life/01-1_tm.JPG', full: '01life/01-1.JPG', caption: '今新莊國小校門' },
+        { thumb: '01life/01-2_tm.jpg', full: '01life/01-2.jpg', caption: '今慈祐宮前利濟街' },
+        { thumb: '01life/01life-06_tm.jpg', full: '01life/01life-06.jpg', caption: '日據時代大漢溪河岸' },
+        { thumb: '01life/01life-04_tm.jpg', full: '01life/01life-04.jpg', caption: '日治時期的後村圳' },
+        { thumb: '01life/01life-05_tm.jpg', full: '01life/01life-05.jpg', caption: '日治時期龜嶺崙鐵路' }
+      ];
+
+      const PHOTOS_04_2 = [
+        ['01', '周榮富玉照'], ['02', '榮富國小動土典禮'], ['03', '榮富國小動土典禮'], ['04', '榮富國小動土典禮'],
+        ['05', '榮富國小動土典禮'], ['06', '周榮富周智信話家長'], ['07', '周榮富遠眺'], ['08', '榮富國小正門'],
+        ['09', '榮富國小遠眺'], ['10', '榮富國小運動場'], ['11', '榮富國小遊戲場'], ['12', '榮富國小迎曦樓'],
+        ['13', '榮富國小游泳池'], ['14', '榮富國小游泳池'], ['15', '榮富國小運動場'], ['16', '榮富國小文薈樓'],
+        ['17', '榮富國小雅音樓'], ['18', '榮富國小文薈樓'], ['19', '中庭花園'], ['20', '榮富國小科學樓'],
+        ['21', '榮富國小文薈樓'], ['22', '中庭花園'], ['23', '中央川堂'], ['24', '榮富國小行政大樓']
+      ].map(([n, c]) => ({
+        thumb: `04-2photo/04-2-${n}_tm.JPG`,
+        full: `04-2photo/04-2-${n}.JPG`,
+        caption: c
+      }));
+
+      const PHOTOS_04_3 = [
+        ['01', '在孫鳳堂前合影'], ['02', '在孫鳳堂前合影'], ['03', '孫鳳堂內部'], ['08', '新莊國小校門口'],
+        ['05', '新莊國小司令台'], ['06', '司令台周榮富題字'], ['07', '新莊國小司令台誌石'], ['04', '孫鳳堂誌石']
+      ].map(([n, c]) => ({
+        thumb: `10-1/10-${n}_tm1.JPG`,
+        full: `10-1/10-${n}.JPG`,
+        caption: c
+      }));
+
+      const PHOTOS_04_4 = [
+        ['09', '新莊國中外貌'], ['10', '金水堂前合照'], ['11', '金水堂前合照'], ['12', '金水堂大門']
+      ].map(([n, c]) => ({
+        thumb: `10-1/10-${n}_tm1.JPG`,
+        full: `10-1/10-${n}.JPG`,
+        caption: c
+      }));
+
+      const PHOTOS_06 = [
+        { thumb: '06/06-05_tm.jpg', full: '06/06-05.jpg', caption: '榮富國小落成 周榮富先生致詞' },
+        { thumb: '06/06-02_tm.jpg', full: '06/06-02.jpg', caption: '陳校長與周榮富先生出席獎學金頒獎典禮' },
+        { thumb: '06/06-03_tm.jpg', full: '06/06-03.jpg', caption: '周榮富先生與陳校長黃市長得獎學生合影' },
+        { thumb: '06/06-04_tm.jpg', full: '06/06-04.jpg', caption: '周榮富先生與 黃市長合影' },
+        { thumb: '06/06-01_tm.jpg', full: '06/06-01.jpg', caption: '周榮富(第一排左三) 參加論語講習班' },
+        { thumb: '06/06-08_tm.jpg', full: '06/06-08.jpg', caption: '周智信董事長' },
+        { thumb: '06/06-07_tm.jpg', full: '06/06-07.jpg', caption: '周榮富先生與陳校長 和受獎學生閒聊' },
+        { thumb: '06/06-21_tm.jpg', full: '06/06-21.jpg', caption: '周榮富和家人合影' },
+        { thumb: '06/06-09_tm.jpg', full: '06/06-09.jpg', caption: '周智信先生和陳校長陸會長合影' },
+        { thumb: '06/06-11_tm.jpg', full: '06/06-11.jpg', caption: '周榮富先生辦公照片' },
+        { thumb: '06/06-12_tm.jpg', full: '06/06-12.jpg', caption: '周榮富賢伉儷與李老師到鳳凰谷踏青' },
+        { thumb: '06/06-13_tm.jpg', full: '06/06-13.jpg', caption: '周榮富先生(右起第二人)出席頒獎會場' },
+        { thumb: '06/40_tm.jpg', full: '06/40.jpg', caption: '周榮富與家人朋友合影' },
+        { thumb: '06/06-14_tm.jpg', full: '06/06-14.jpg', caption: '周榮富先生登山照片' },
+        { thumb: '06/06-06_tm.jpg', full: '06/06-06.jpg', caption: '周榮富先生運動照片' },
+        { thumb: '06/06-16_tm.jpg', full: '06/06-16.jpg', caption: '周榮富先生晚年坐輪椅爬山照片' },
+        { thumb: '06/06-17_tm.jpg', full: '06/06-17.jpg', caption: '獎學金得獎學生' },
+        { thumb: '06/06-18_tm.jpg', full: '06/06-18.jpg', caption: '周榮富先生興建六吉樓啟蒙孩子國學知識' },
+        { thumb: '06/06-19_tm.jpg', full: '06/06-19.jpg', caption: '周榮富獎學金頒 獎當天的盛況' },
+        { thumb: '06/41_tm.jpg', full: '06/41.jpg', caption: '周榮富先生結婚 二十週年紀念趙' },
+        { thumb: '06/06-22_tm.jpg', full: '06/06-22.jpg', caption: '周榮富先生與 周智信先生合影' },
+        { thumb: '06/06-15_tm.jpg', full: '06/06-15.jpg', caption: '周榮富先生挑菜照片' },
+        { thumb: '06/06-23_tm.jpg', full: '06/06-23.jpg', caption: '周榮富先生(左二) 前往澎湖賑災' },
+        { thumb: '39.jpg', full: '39.jpg', caption: '周榮富先生 晚年的英姿' }
+      ];
+
+      const THANKS_CARDS = [
+        { thumb: '07/1_tm.jpg', full: '07/1.jpg', text: '周榮富老爺爺：感謝您捐了好多錢來建一楝學校，也有獎學金，小時候您都靠自己賣油條來繳學費，吃了好多的苦，所以我永遠感謝妳！', sign: '榮富國小　陳筠宜' },
+        { thumb: '07/10_tm.jpg', full: '07/10.jpg', text: '周榮富老爺爺；　謝謝您　我們永遠懷念您', sign: '榮富國小沈聖斐' },
+        { thumb: '07/11_tm.jpg', full: '07/11.jpg', text: '周榮富老爺爺：謝謝您創立榮富國小，讓我們有學校可讀，我要畢業了，我不想離開您創立的學校。謝謝您', sign: '榮富國小陳奕名敬上' },
+        { thumb: '07/12_tm.jpg', full: '07/12.jpg', text: '周榮富老爺爺：謝謝您讓我們有書可以讀，讓我們有好學校可以上學　　祝您          重生', sign: '榮富國小　陳奕豐敬上' },
+        { thumb: '07/13_tm.jpg', full: '07/13.jpg', text: '周榮富老爺爺：雖然您已經不在，但是我們還是很愛您的　祝您          天天快樂　長命百歲', sign: '榮富國小　黃怡云　敬上' },
+        { thumb: '07/2_tm.jpg', full: '07/2.jpg', text: '周榮富老爺爺：多謝您花了這麼多錢讓我們有好的環境讀書，謝謝　您永遠是我們的恩人。', sign: '榮富國小　陳思遠　敬上' },
+        { thumb: '07/3_tm.jpg', full: '07/3.jpg', text: '周榮富老爺爺：謝謝您捐那麼多錢蓋榮富國小，而且還給我們那麼多獎學金，謝謝您　我們永遠懷念您', sign: '榮富國小　劉威東　敬上' },
+        { thumb: '07/4_tm.jpg', full: '07/4.jpg', text: '周榮富老爺爺：感謝您捐那麼多錢，到榮富國小，讓我有那麼好的讀書環境。謝謝您！！！我會永遠懷念您', sign: '榮富國小　吳書宇　敬上' },
+        { thumb: '07/5_tm.jpg', full: '07/5.jpg', text: '周榮富老爺爺：爺爺您好我也是就讀榮富國小的學生，我要謝謝您建了這所學校可以讓我們這些活潑可愛的學生在這裡讀書。', sign: '榮富國小　敬上' },
+        { thumb: '07/6_tm.jpg', full: '07/6.jpg', text: '周榮富老爺爺：感謝您為我們新莊做了那麼多的事，尤其為國小做的最多，感謝您。我們永遠懷念您。', sign: '榮富國小　李宜靜　敬上' },
+        { thumb: '07/7_tm.jpg', full: '07/7.jpg', text: '周榮富老爺爺：謝謝您　我們永遠懷念您。', sign: '榮富國小　尤聖斐　敬上' },
+        { thumb: '07/9_tm.jpg', full: '07/9.jpg', text: '周榮富老爺爺：謝謝您建設這所學校給我們大家讀書，也讓我們大家互相認識一起呢！一種淡淡的思念 正隨風飄往你的方向 真的很謝謝您　我們永遠懷念您', sign: '榮富國小　張銀芳　敬上' }
+      ];
+
+      const CLIPS_GROUPS = [
+        {
+          id: 'c1', label: '早期事跡 (6)', orig: '10new-1-1.htm',
+          items: [
+            ['02', '周老先生默默行善不欲人知'],
+            ['06', '捐助財物濟助貧困'],
+            ['07', '縣府舉行仁愛座談周先生在列'],
+            ['05', '新莊大善士周榮富設置清寒獎助學金'],
+            ['03', '新莊創設殘障兒童教養院 周榮富先生捐一千多坪地'],
+            ['04', '新莊好人周榮富捐千萬財產濟貧']
+          ].map(([n, c]) => ({ thumb: `10news/1/${n}_tm.gif`, full: `10news/1/${n}.gif`, caption: c }))
+        },
+        {
+          id: 'c2', label: '有關榮富國小事跡 (28)', orig: '10new-1-2.htm',
+          items: [
+            ['01', '周榮富先生捐助三百萬件新莊國中禮堂'],
+            ['08', '周老先生捐款興學 心中最富有'],
+            ['09', '周榮富先生捐五千萬中信國小校舍有著落'],
+            ['11', '現代武訓捐五千萬給中信國小'],
+            ['12', '新莊財神爺周榮富散財助人'],
+            ['16', '曾是新莊人 情難忘願捐五千萬建校舍'],
+            ['17', '周榮富先生捐建司令台(新莊國小)文化中 心(大眾廟)'],
+            ['19', '周榮富先生捐五千萬建校舍另贈新莊國小大眾廟'],
+            ['20', '周榮富先生款六千萬做地方公益'],
+            ['21', '數人不易百年事贈金興學五千萬'],
+            ['24', '林豐正縣長代表接受周榮富五千萬支票'],
+            ['25', '新莊國小校友周榮富 飲水思源'],
+            ['26', '周榮富回饋社會'],
+            ['27', '周榮富五千萬大手筆'],
+            ['28', '周金新莊建校國小取名榮富'],
+            ['29', '無陶朱之富 有武訓之心'],
+            ['30', '榮耀歸鄉梓富有回饋社會'],
+            ['31', '林豐正縣長接見周榮富'],
+            ['32', '周榮富捐五千萬林豐正縣長代表接受'],
+            ['33', '為善最樂亦最富'],
+            ['34', '大手筆捐款五千萬'],
+            ['35', '周榮富財神爺建活動中心沒問題'],
+            ['37', '周榮富慨捐五千萬'],
+            ['43', '新莊決將中信國小更名榮富國小紀念'],
+            ['49', '現代武訓捐資興學'],
+            ['45', '中信國小更名為榮富'],
+            ['46', '中信國小通過更名'],
+            ['48', '中信國校改名榮富']
+          ].map(([n, c]) => ({ thumb: `10news/2/${n}_tm.gif`, full: `10news/2/${n}.gif`, caption: c }))
+        },
+        {
+          id: 'c3', label: '孫鳳堂、金水堂、大眾廟 (3)', orig: '10new-1-3.htm',
+          items: [
+            ['13', '捐贈司令台與文化中心'],
+            ['15', '周榮富造福人群'],
+            ['40', '周榮富回饋社會捐助興學']
+          ].map(([n, c]) => ({ thumb: `10news/3/${n}_tm.gif`, full: `10news/3/${n}.gif`, caption: c }))
+        },
+        {
+          id: 'c4', label: '綜合評論 (9)', orig: '10new-1-4.htm',
+          items: [
+            ['14', '新莊人的光榮'],
+            ['18', '周榮富致富有道教育子女有方'],
+            ['22', '周榮富億萬家財都用在故鄉'],
+            ['23', '周榮富捐款幫助榮富國小興學'],
+            ['36', '周老先生心中最富有'],
+            ['47', '周榮富家人皆行善'],
+            ['50', '現代武訓－周榮富'],
+            ['51', '小時賣油條老時蓋學校'],
+            ['52', '捐資興學名留杏壇']
+          ].map(([n, c]) => ({ thumb: `10news/4/${n}_tm.gif`, full: `10news/4/${n}.gif`, caption: c }))
+        }
+      ];
+
+      const STAGE_SCENES = [
+        {
+          id: 's1', title: '周榮富的求學過程', orig: '11show-1.htm',
+          videos: [
+            { label: '<序曲>', src: 'asf/11show-1.mp4', orig: '11-1.htm' },
+            { label: '<周榮富的求學過程>', src: 'asf/11show-2.mp4', orig: '11-2.htm' }
+          ],
+          photos: [
+            ['01', '周爺爺蒞臨'], ['02', '主持人'], ['03', '周爺爺回憶'], ['04', '早期農村'],
+            ['05', '同學邀去玩'], ['06', '回家種田'], ['07', '農村曲'], ['08', '不能去讀書'],
+            ['12', '要種田'], ['09', '賣油條'], ['10', '油條賣不出'], ['11', '老師幫忙']
+          ].map(([n, c]) => ({ thumb: `11/01/${n}_tm.jpg`, full: `11/01/${n}.jpg`, caption: c }))
+        },
+        {
+          id: 's2', title: '上學途中遇鬼的趣事', orig: '11show-2.htm',
+          videos: [
+            { label: '<上學途中遇鬼的趣事>', src: 'asf/11show-3.mp4', orig: '11-3.htm' }
+          ],
+          photos: [
+            ['05', '去讀書'], ['03', '坐渡船'], ['06', '坐渡船'], ['04', '途中浪大'],
+            ['07', '途中浪大'], ['11', '途中浪大'], ['12', '途中浪大'], ['08', '到岸了'],
+            ['01', '天晚獨行'], ['09', '天晚獨行'], ['10', '把雨衣當成鬼'], ['02', '把雨衣當成鬼']
+          ].map(([n, c]) => ({ thumb: `11/02/${n}_tm.jpg`, full: `11/02/${n}.jpg`, caption: c }))
+        },
+        {
+          id: 's3', title: '結婚了', heading: '結緍了', orig: '11show-3.htm',
+          videos: [
+            { label: '<結婚>', src: 'asf/11show-4.mp4', orig: '11-4.htm' }
+          ],
+          photos: [
+            ['01', '朋友介紹女朋友'], ['02', '朋友介紹女朋友'], ['03', '朋友介紹女朋友'], ['04', '媒人牽線'],
+            ['05', '媒人牽線'], ['06', '共結連理'], ['07', '迎娶'], ['08', '迎娶'],
+            ['09', '迎娶'], ['10', '迎娶'], ['11', '迎娶'], ['12', '迎娶']
+          ].map(([n, c]) => ({ thumb: `11/03/${n}_tm.jpg`, full: `11/03/${n}.jpg`, caption: c }))
+        },
+        {
+          id: 's4', title: '上班深受上司的賞識', orig: '11show-4.htm',
+          videos: [
+            { label: '<深受上司賞識>', src: 'asf/11show-5.mp4', orig: '11-5.htm' }
+          ],
+          photos: [
+            ['01', '上司賞識'], ['02', '上司賞識'], ['03', '成功了'], ['04', '成功了'],
+            ['05', '成功了'], ['06', '成功之舞'], ['07', '成功之舞'], ['08', '成功之舞'],
+            ['09', '成功之舞'], ['10', '成功之舞'], ['11', '成功之舞'], ['12', '成功之舞']
+          ].map(([n, c]) => ({ thumb: `11/04/${n}_tm.jpg`, full: `11/04/${n}.jpg`, caption: c }))
+        },
+        {
+          id: 's5', title: '榮富創校典禮', orig: '11show-5.htm',
+          videos: [
+            { label: '<榮富創校典禮>', src: 'asf/11show-6.mp4', orig: '11-6.htm' }
+          ],
+          photos: [
+            ['01', '第一任校長致詞'], ['02', '請周爺爺致詞'], ['03', '周爺爺致詞'], ['04', '周爺爺致詞'],
+            ['05', '周爺爺致詞'], ['06', '周爺爺致詞'], ['07', '師生共同聆聽'], ['08', '師生共同聆聽'],
+            ['09', '師生共同聆聽'], ['10', '致詞後離開'], ['11', '致詞後離開'], ['12', '致詞後離開']
+          ].map(([n, c]) => ({ thumb: `11/05/${n}_tm.jpg`, full: `11/05/${n}.jpg`, caption: c }))
+        },
+        {
+          id: 's6', title: '謝幕', orig: '11show-6.htm',
+          videos: [],
+          photos: [
+            ['01', '周爺爺台下觀賞'], ['02', '周爺爺台下觀賞'], ['03', '周爺爺台下觀賞'], ['04', '周爺爺台下觀賞'],
+            ['05', '周爺爺台下觀賞'], ['06', '學生謝幕'], ['07', '學生謝幕'], ['08', '學生謝幕'],
+            ['09', '學生謝幕'], ['10', '學生謝幕'], ['11', '學生謝幕'], ['12', '校長謝幕']
+          ].map(([n, c]) => ({ thumb: `11/06/${n}_tm.jpg`, full: `11/06/${n}.jpg`, caption: c }))
+        }
+      ];
+
+      /* 10-1/10-1.htm 活動紀錄照片（共 32 張：實地走訪 23 張 + 網頁製作與上網 9 張） */
+      const ACTIVITY_PHOTOS_VISIT = [
+        { thumb: '10-1/10-01_tm.JPG', full: '10-1/10-01.JPG', fallbacks: ['10-1/10-01_tm1.JPG'], caption: '蔡老師與學生在孫鳳堂前合影', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-02_tm.JPG', full: '10-1/10-02.JPG', fallbacks: ['10-1/10-02_tm1.JPG'], caption: '陳老師與學生在孫鳳堂合影', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-03_tm.JPG', full: '10-1/10-03.JPG', fallbacks: ['10-1/10-03_tm1.JPG'], caption: '孫鳳堂內實景', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-04_tm.JPG', full: '10-1/10-04.JPG', fallbacks: ['10-1/10-04_tm1.JPG'], caption: '孫鳳堂內感謝校友周榮富先生的碑文', cat: 'visit', portrait: true },
+        { thumb: '10-1/10-05_tm.JPG', full: '10-1/10-05.JPG', fallbacks: ['10-1/10-05_tm1.JPG'], caption: '新莊國小司令台', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-06_tm.JPG', full: '10-1/10-06.JPG', fallbacks: ['10-1/10-06_tm1.JPG'], caption: '周榮富先生在司令臺的題字', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-07_tm.JPG', full: '10-1/10-07.JPG', fallbacks: ['10-1/10-07_tm1.JPG'], caption: '司令臺上感謝校友周榮富先生的碑文', cat: 'visit', portrait: true },
+        { thumb: '10-1/10-08_tm.JPG', full: '10-1/10-08.JPG', fallbacks: ['10-1/10-08_tm1.JPG'], caption: '蔡老師與同學在新莊國小前合影', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-09_tm.JPG', full: '10-1/10-09.JPG', fallbacks: ['10-1/10-09_tm1.JPG'], caption: '新莊國中遠眺圖', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-10_tm.JPG', full: '10-1/10-10.JPG', fallbacks: ['10-1/10-10_tm1.JPG'], caption: '蔡老師與同學在金水堂前合影', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-11_tm.JPG', full: '10-1/10-11.JPG', fallbacks: ['10-1/10-11_tm1.JPG'], caption: '陳老師與同學在金水堂前合影', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-12_tm.JPG', full: '10-1/10-12.JPG', fallbacks: ['10-1/10-12_tm1.JPG'], caption: '新莊國中金水堂的實景', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-13_tm.JPG', full: '10-1/10-13.JPG', fallbacks: [], caption: '老街照片', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-14_tm.JPG', full: '10-1/10-14.JPG', fallbacks: [], caption: '老街照片', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-15_tm.JPG', full: '10-1/10-15.JPG', fallbacks: [], caption: '老街慈佑宮', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-16_tm.JPG', full: '10-1/10-16.JPG', fallbacks: [], caption: '老街慈佑宮', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-17_tm.JPG', full: '10-1/10-17.JPG', fallbacks: [], caption: '廣福宮', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-18_tm.JPG', full: '10-1/10-18.JPG', fallbacks: [], caption: '土地公廟前', cat: 'visit', portrait: true },
+        { thumb: '10-1/10-19_tm.JPG', full: '10-1/10-19.JPG', fallbacks: [], caption: '土地公廟前', cat: 'visit', portrait: true },
+        { thumb: '10-1/10-20_tm.JPG', full: '10-1/10-20.JPG', fallbacks: [], caption: '廣福宮前合影', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-21_tm.JPG', full: '10-1/10-21.JPG', fallbacks: [], caption: '廣福宮前合影', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-22_tm.JPG', full: '10-1/10-22.JPG', fallbacks: [], caption: '老街一角', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-23_tm.JPG', full: '10-1/10-23.JPG', fallbacks: [], caption: '周老先生小時候吃的鹹光餅', cat: 'visit', portrait: false }
+      ];
+
+      const ACTIVITY_PHOTOS_MAKING = [
+        { thumb: '10-1/048.jpg', full: '10-1/048.jpg', fallbacks: ['12/048.jpg'], caption: '學生做網頁照片', cat: 'making', portrait: false },
+        { thumb: '10-1/DSCF0048_tm.JPG', full: '10-2/DSCF0048.JPG', fallbacks: [], caption: '上網情形', cat: 'making', portrait: false },
+        { thumb: '10-1/DSCF0049_tm.JPG', full: '10-2/DSCF0049.JPG', fallbacks: [], caption: '上網情形', cat: 'making', portrait: false },
+        { thumb: '10-1/DSCF0050_tm.JPG', full: '10-2/DSCF0050.JPG', fallbacks: [], caption: '上網情形', cat: 'making', portrait: false },
+        { thumb: '10-1/DSCF0051_tm.JPG', full: '10-2/DSCF0051.JPG', fallbacks: [], caption: '上網情形', cat: 'making', portrait: false },
+        { thumb: '10-1/DSCF0052_tm.JPG', full: '10-2/DSCF0052.JPG', fallbacks: [], caption: '上網情形', cat: 'making', portrait: false },
+        { thumb: '10-1/DSCF0054_tm.JPG', full: '10-2/DSCF0054.JPG', fallbacks: [], caption: '上網情形', cat: 'making', portrait: false },
+        { thumb: '10-1/DSCF0055_tm.JPG', full: '10-2/DSCF0055.JPG', fallbacks: [], caption: '上網情形', cat: 'making', portrait: false },
+        { thumb: '10-1/DSCF0056_tm.JPG', full: '10-2/DSCF0056.JPG', fallbacks: [], caption: '上網情形', cat: 'making', portrait: false }
+      ];
+
+      const ACTIVITY_PHOTOS_ALL = [...ACTIVITY_PHOTOS_VISIT, ...ACTIVITY_PHOTOS_MAKING];
+
+      let currentLightboxList = [];
+      let currentLightboxIndex = 0;
+
+      /* 智慧型圖片備援函式（依序嘗試 data-fallbacks 中的備用網址） */
+      window.handleImgFallback = function (img) {
+        const list = (img.dataset.fallbacks || '').split(',').map(s => s.trim()).filter(Boolean);
+        const step = Number(img.dataset.fbStep || '0');
+        if (step < list.length) {
+          img.dataset.fbStep = String(step + 1);
+          img.src = list[step];
+        } else {
+          img.onerror = null;
+          img.parentElement.innerHTML = `<div class="img-fallback"><span>暫無法顯示圖片</span></div>`;
+        }
+      };
+
+      /* ===================================================================
+         共用元件產生器
+         =================================================================== */
+      function renderPageHeader(kicker, title, origFile) {
+        return `
+          <header class="page-header">
+            <div>
+              <div class="page-kicker">${esc(kicker)}</div>
+              <h1 class="page-title">${esc(title)}</h1>
+            </div>
+            ${origFile ? `<a class="orig-link-btn" href="${origUrl(origFile)}" target="_blank" rel="noopener noreferrer">檢視 2004 原版 (${esc(origFile)}) ↗</a>` : ''}
+          </header>
+        `;
+      }
+
+      function renderPhotoCard(item, galleryKey, idx, options = {}) {
+        const thumbUrl = asset(item.thumb || item.full);
+        const fbUrls = [
+          ...(item.fallbacks || []).map(p => asset(p)),
+          ...(item.full && item.full !== item.thumb ? [asset(item.full)] : [])
+        ].filter(Boolean);
+        const wrapCls = options.matte ? 'photo-thumb-wrap matte' : 'photo-thumb-wrap';
+        return `
+          <button type="button" class="photo-card" data-lb-group="${esc(galleryKey)}" data-lb-idx="${idx}" aria-label="檢視圖片：${esc(item.caption || '')}">
+            <div class="${wrapCls}">
+              <img src="${thumbUrl}" alt="${esc(item.caption || item.full)}" loading="lazy"
+                   data-fallbacks="${esc(fbUrls.join(','))}"
+                   onerror="handleImgFallback(this)" />
+            </div>
+            ${item.caption ? `<div class="photo-caption">${esc(item.caption)}</div>` : ''}
+          </button>
+        `;
+      }
+
+      const GALLERIES = {};
+      function registerGallery(key, list, options = {}) {
+        GALLERIES[key] = list;
+        return list.map((it, idx) => renderPhotoCard(it, key, idx, options)).join('');
+      }
+
+      /* ===================================================================
+         各章節渲染函式
+         =================================================================== */
+      function renderHome() {
+        const quickCards = [
+          ['01', '生平歷程', '求學、求職、婚姻與老照片', '01'],
+          ['02', '大事年表', '1908–2002 共 13 筆紀錄', '02'],
+          ['03', '中心思想', '教育、人生、宗教、理財觀', '03'],
+          ['04', '回饋鄉里', '基金會章程與四校捐助', '04'],
+          ['05', '周爺爺的叮嚀', '原檔親撰勉勵全文', '05'],
+          ['06', '生活照片', '24 張珍貴生活影像', '06'],
+          ['07', '學生感恩詞', '感恩辭與 12 張感謝卡', '07'],
+          ['08', '歷任校長感恩詞', '謝蕙如、陳鸞嬌、張瑞寶、陳百川', '08'],
+          ['09', '生活小故事', '4 則故事與 HTML5 動畫', '09'],
+          ['10', '剪報資料', '4 大主題 46 張報紙剪報', '10'],
+          ['11', '舞台劇', '6 部影片、72 張劇照', '11'],
+          ['12', '製作團隊', '3 位指導老師、5 位學生、32 張活動紀錄照片', '12'],
+          ['簡報', '網界博覽會簡報', 'narrative.htm 全文收錄', 'narrative']
+        ];
+        GALLERIES['home_hero'] = [{ thumb: 'main.jpg', full: 'main.jpg', caption: '平凡的偉人--周榮富（原站首頁主視覺 main.jpg）' }];
+
+        return `
+          <header class="page-header" style="align-items:center; padding-bottom:14px; margin-bottom:24px;">
+            <div class="page-kicker" style="margin-bottom:0;">MAIN.HTM · 2004 數位典藏重製</div>
+            <a class="orig-link-btn" href="${origUrl('main.htm')}" target="_blank" rel="noopener noreferrer">檢視 2004 原版 (main.htm) ↗</a>
+          </header>
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-title">平凡的偉人--周榮富</h1>
+              <div class="hero-meta-line">
+                榮富國小網址：<a href="https://www.lfes.ntpc.edu.tw" target="_blank" rel="noopener noreferrer">https://www.lfes.ntpc.edu.tw</a>
+                ｜ <a href="#narrative">簡報檔narrative.htm</a>
+                ｜ 原站備註：瀏覽器800*600
+              </div>
+              <div class="acrostic-box">
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px; letter-spacing:0.1em;">原站首頁藏頭詩（永遠領航者・懷抱感恩心・周榮富老先生）</div>
+                <div class="acrostic-grid">
+                  <div class="acrostic-line"><strong>永</strong>遠領航者</div>
+                  <div class="acrostic-line"><strong>懷</strong>抱感恩心</div>
+                  <div class="acrostic-line"><strong>周</strong>遊天地間</div>
+                  <div class="acrostic-line"><strong>榮</strong>辱兩相忘</div>
+                  <div class="acrostic-line"><strong>富</strong>藏愛物心</div>
+                  <div class="acrostic-line"><strong>老</strong>惦新莊事</div>
+                  <div class="acrostic-line"><strong>先</strong>賢精神藏</div>
+                  <div class="acrostic-line"><strong>生</strong>生永不息</div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-photo-frame" data-lb-group="home_hero" data-lb-idx="0" role="button" tabindex="0" aria-label="放大檢視首頁照片">
+              <img src="${asset('main.jpg')}" alt="平凡的偉人--周榮富" loading="eager"
+                   onerror="this.parentElement.innerHTML='<div class=&quot;img-fallback&quot; style=&quot;min-height:240px;&quot;><span>圖片載入失敗</span><span>${esc(asset('main.jpg'))}</span></div>'" />
+            </div>
+          </div>
+
+          <h3 class="serif" style="font-size:1.25rem; margin-bottom:14px;">全站單元索引</h3>
+          <div class="quick-grid">
+            ${quickCards.map(([num, title, meta, hash]) => `
+              <button type="button" class="quick-card" data-nav="${hash}">
+                <span class="quick-card-num">${esc(num)}</span>
+                <span class="quick-card-title">${esc(title)}</span>
+                <span class="quick-card-meta">${esc(meta)}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function render01(sub = 'overview') {
+        const tabs = [
+          ['overview', '總覽', '01life.htm'],
+          ['bady', '求學過程', '01-1bady.htm'],
+          ['xu', '徐耀棠老師', '01-1bady-1.htm'],
+          ['teach', '求職過程', '01-2teach.htm'],
+          ['fcb', '第一銀行歷史', '01-2teach－１.htm'],
+          ['marry', '婚姻家庭', '01-3marry.htm'],
+          ['photo', '日據時期照片', '01-4photo.htm']
+        ];
+        const activeTab = tabs.find(t => t[0] === sub) || tabs[0];
+        let body = '';
+
+        if (activeTab[0] === 'overview') {
+          GALLERIES['01_ov'] = [{ thumb: '92dpi.jpg', full: '92dpi.jpg', caption: '新莊第一公學校第二十回卒業記念（周榮富位於上排左邊第７位，徐耀棠老師第一排左起第６位）' }];
+          body = `
+            <div class="card">
+              <div class="quick-grid" style="margin-bottom:22px;">
+                <button type="button" class="quick-card" data-nav="01-bady"><span class="quick-card-num">01-1</span><span class="quick-card-title">求學過程</span><span class="quick-card-meta">(天公仔子--賣油條的童年)</span></button>
+                <button type="button" class="quick-card" data-nav="01-teach"><span class="quick-card-num">01-2</span><span class="quick-card-title">求職過程</span><span class="quick-card-meta">(腳踏車經理--勤儉盡忠的銀行家)</span></button>
+                <button type="button" class="quick-card" data-nav="01-marry"><span class="quick-card-num">01-3</span><span class="quick-card-title">婚姻家庭</span><span class="quick-card-meta">(伉儷情深--成功的男人背後一定有個偉大的女人)</span></button>
+                <button type="button" class="quick-card" data-nav="01-photo"><span class="quick-card-num">01-4</span><span class="quick-card-title">日據時期照片</span><span class="quick-card-meta">(呈現當年的社會狀況)</span></button>
+              </div>
+              <div class="thought-gallery">
+                ${renderPhotoCard(GALLERIES['01_ov'][0], '01_ov', 0, { matte: true })}
+              </div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'bady') {
+          GALLERIES['01_bady'] = [
+            { thumb: 'stick.jpg', full: 'stick.jpg', caption: '當年賣油條用的竹簍' },
+            { thumb: '01-1.jpg', full: '01-1.jpg', caption: '舊(新莊國小)1898年(明治31年)成立' }
+          ];
+          body = `
+            <div class="card article-body">
+              <h2 class="serif" style="margin-bottom:14px;">求學過程 （天公仔子——賣油條的童年）</h2>
+              <p>周榮富在家排行老三，長兄三十五歲就夫妻相繼亡故，二兄亦早夭。在他出生沒多久，算命先生就告訴他父親金水老先生，說：「你靠這孩子，一輩子都吃不完，他是五狀元命格」。話雖如此，童年的家境，卻十分困窘，父親又患有氣喘病。懂事的周榮富，七歲時就開始幫忙家計，沿街叫賣油條。這天公仔子（周榮富生日在農曆正月初九，正好是民俗的天公生日），賣了五年的油條，卻沒有時間去上學。十一歲時，自覺不讀書不行，於是向父親請求要上學讀書，並願意繼續負擔家計及自己的學費，多病的父親才勉強答應。</p>
+              <p>上學後，他更加努力地賣油條，不管颳風下雨，一大早，就雙手捧著竹籃，沿街叫賣，很多鄉親同學都稱讚他乖巧，紛紛向他買油條。但也因賣油條，而經常上學遲到，被老師罰站。而他卻不敢將實情告訴老師，直到老師在三盤問才據實相稟，這時，老師也感動得掉下眼淚，老師知道後，不但不責罵，反而透過全校老師，聯絡家長們，多買他的油條，於是他就每天早上從海仙頭到公館口沿路照門牌號碼放油條，並約定一星期收一次油條錢。就像現在送報紙一樣。後來老師還將這位貧苦優秀學生的事蹟向校長報告，校長就在六月十七日這天賞賜給他一頂遮陽帽。</p>
+              <p>周榮富為感念這位疼惜後進的老師—<a href="#01-xu">徐耀棠</a>老師，退休後，每年就借六月十七日這天，留在家中，特別追思恩師，充分表現尊師重道、知恩報本的心意。</p>
+              <div class="thought-gallery">${GALLERIES['01_bady'].map((it, i) => renderPhotoCard(it, '01_bady', i, { matte: true })).join('')}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'xu') {
+          GALLERIES['01_xu'] = [{ thumb: '92dpi.jpg', full: '92dpi.jpg', caption: '92dpi.jpg' }];
+          body = `
+            <div class="card article-body">
+              <h2 class="serif" style="margin-bottom:8px;">徐耀堂</h2>
+              <div class="thought-gallery">${renderPhotoCard(GALLERIES['01_xu'][0], '01_xu', 0, { matte: true })}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'teach') {
+          GALLERIES['01_teach'] = [
+            { thumb: '03-2.jpg', full: '03-2.jpg', caption: '日據時代的保險庫' },
+            { thumb: '03-1.jpg', full: '03-1.jpg', caption: '民國６５年第一銀行總行（取自一銀行史館 見證台灣金融軌跡）' }
+          ];
+          body = `
+            <div class="card article-body">
+              <h2 class="serif" style="margin-bottom:8px;">求職過程 (腳踏車經理——勤儉盡忠的銀行家)</h2>
+              <p>周榮富小時候，邊賣油條邊讀書，到十七歲才小學畢業，畢業後順利考取臺北商工銀行（後改稱<a href="#01-fcb">第一銀行</a>）當練習生，月薪十五元。同時晚上他又一邊到成淵中學繼續進修，一直到高中畢業。他因勤奮好學，均名列第一，求學時，不但不必付學費，銀行還每個月另給二元五角的獎勵金。從此一輩子在第一銀行服務，一路從練習生、一直升到儲蓄部經理及第一銀行監察人。</p>
+              <p>數十年的銀行生涯，工作地點歷經臺北、臺中、屏東、花蓮等地，因為奉公守法而且小心謹慎，不但從沒發生過呆帳、也從未被處分過，反而累積無數的獎狀與獎勵。贏得「模範經理」、「第一名經理」的雅號。</p>
+              <p>尤其任職於臺中分行經理時，公家雖有三輪車，周榮富卻經常自己騎腳踏車出外推展業務，連后里等地都騎車前往，正因他如此的勤奮認真，銀行的業績突飛猛進，深受同仁的敬重與愛戴。並戲稱「腳踏車經理」。</p>
+              <div class="thought-gallery">${GALLERIES['01_teach'].map((it, i) => renderPhotoCard(it, '01_teach', i, { matte: true })).join('')}</div>
+              <p style="font-size:0.84rem; color:var(--text-muted); margin-top:12px;">取自 <a href="http://www.ptl.edu.tw/publish/bookboom/003/28.htm" target="_blank" rel="noopener noreferrer">一銀行史館 見證台灣金融軌跡</a></p>
+            </div>
+          `;
+        } else if (activeTab[0] === 'fcb') {
+          body = `
+            <div class="card article-body">
+              <p style="font-size:0.86rem; color:var(--text-muted);">以下資料出自第一銀行網站：<a href="http://www.firstbank.com.tw/eportal/cmsweb/templatelib/contentViewer.jsp?oid=8621&ctName=T1" target="_blank" rel="noopener noreferrer">http://www.firstbank.com.tw/eportal/cmsweb/templatelib/contentViewer.jsp?oid=8621&amp;ctName=T1</a></p>
+              <h3>百年歷史沿革 · 創立及成長</h3>
+              <p>本行創立於民前十三年（即公元一八九九年）十一月二十六日，當時名為「台灣貯蓄銀行」，與同年成立之台灣銀行，並列為台灣誕生最早之金融機構。台灣銀行係屬公營，本行則為民營。</p>
+              <p>民國元年，由於法律變更，貯蓄銀行不得單獨營業，本行遂於同年七月一日與「台灣商工銀行」（民前二年成立）合併，沿用「台灣商工銀行」名稱繼續營業。迨至民國十年前後，因受第一次世界大戰結束後世界經濟不景氣之影響，百業衰頹，市場萎縮，台灣各銀行存款量急劇銳減，逾期放款則不斷累增，本行雖亦受波及，惟因處變有道，因應得宜，蒙受損失較小。而當時受創最深之「嘉義銀行」（民前七年成立）與「新高銀行」（民國五年成立）兩同業，終因資金調度拮据，漸陷困境，而於民國十二年同時併入本行。故本行之前身包括「台灣貯蓄」、「台灣商工」、「嘉義」、「新高」等四銀行，其中「台灣貯蓄銀行」創立最早，此乃本行之濫觴。</p>
+              <p>本行自合併「嘉義」、「新高」兩行後，迄台灣光復期間，一方面擔負兩行所遺巨額之虧損；一方面歷經「昭和金融大恐慌」及第二次世界大戰之衝擊，景況艱窘，幾瀕於危，幸賴本行基礎穩固，信用卓著，主其事者綢繆肆應，全體行員堅忍撐持，終能共渡難關，聳峙不墜。</p>
+              <p>民國三十四年十月二十五日，台灣光復，政府派員蒞行實施監理，民國三十五年十月十六日正式接收，至此本行始成為一純粹由國人經營之金融機構。又原日人所持超過本行資本半數之股份為政府接收而改為公股，因此，本行屬性亦由民營蛻變為公營。</p>
+              <p>接收後之本行，仍以「臺灣商工銀行」名義繼續營業，至民國三十六年二月二十六日召開股東大會，議決改組，並自三月一日起改稱「臺灣工商銀行」。同年九月一日，我國新銀行法修正公布，規定銀行種類應在名稱中明示，本行為商業銀行，而行名卻為工商銀行，顯見名實不副，易生混淆，遂於民國三十八年三月一日，呈准更名「臺灣第一商業銀行」，簡稱「第一銀行」。嗣後為加強業務國際化之經營策略，並配合業務拓展需要，除不斷提高本行資本額外，特自民國六十五年一月起，改以「第一商業銀行」（英文行名First Commercial Bank， 簡稱：FCB）定名，而本行亦由一地域性銀行躍進為國際性銀行。</p>
+              <p>近年來政府積極推動金融自由化與國際化，建構亞太金融中心之際，復以大力推動公營事業民營化，以提升銀行之競爭力，本行為順應蛻變之金融環境，遂於民國八十七年一月二十二日由公營體制轉型為民營銀行。</p>
+              <p>回顧本行自民前十三年創立以還，其間迭經合併、改組、更名及經營型態之變革，經營迄今百年，然「顧客至上，服務第一」之理念，則一脈相傳。</p>
+              <h3>組織沿革</h3>
+              <p>一、三○~五○年代總行機構組織之變革：台灣光復後，本行由政府正式接收。民國三十六年二月二十六日召開股東大會，議決改組，明訂本行為股份有限公司組織。總行設置總經理、協理，其下設祕書、稽核二室，業務、營業二部。三十七年八月成立「信託部」，旋於三十九年一月撤銷。三十七年增設「研究室」。三十九年六月，「稽核室」改組為「會計室」。四十一年六月增設「總務室」。四十六年八月成立「人事室」，九月成立「安全室」。四十七年十二月，遵令開辦儲蓄存款，成立「儲蓄部」。五十年六月設置「稽核委員會」，七月撤銷「研究室」改設「企劃室」。五十二年五月「稽核委員會」改組為「稽核室」。五十六年七月，奉准辦理外匯業務，成立「國外部」。至五十七年底，總行計有祕書、企劃、稽核、安全、總務、會計、人事等七室，及業務、國外、營業、儲蓄等四部，較改組之初，總行組織已增加五室、二部。</p>
+              <p>二、六○年代總行機構組織之變革：民國六十一年間，本行鑒於原有組織規模已難適應實際環境需要，並遵照政府促進銀行業務現代化之指示，乃參考美、日等國銀行組織型態，全面檢討本行組織，是年八月「安全室」併入「人事室」，九月撤銷「業務部」，改設「業務推展部」、「審核部」及「調查研究室」。六十七年三月，「業務推展部」、「審核部」及「調查研究室」，分別更名為「業務部」、「審查部」及「徵信室」。</p>
+              <p>三、七○年代總行機構組織之變革：民國七十年間，為因應電腦科技進步對金融業產生之興革，是年九月成立「資訊室」。為確實劃分外匯業務之管理與營運機能，於七十一年一月，將「國外部」改制分設「國外管理部」及「國外營業部」。另為推展國際金融業務，在政府於七十二年公布「國際金融業務條例」後，本行旋於七十三年八月成立成立「國際金融業務分行」。鑒於景氣循環或企業經營不善等內外在因素，銀行授信業務風險升高、逾期放款增加，本行為加強清理績效，於七十六年九月成立「延滯放款處理中心」。另為強化貸放後管理，提升授信覆審功能，於七十八年五月成立「授信覆審中心」。隨著國內經濟之穩定成長，企業與個人財富之累積，單純之儲蓄已不能滿足國人之理財需求，乃於七十六年十二月設立「信託部」。</p>
+              <p>四、八○年代總行機構組織之變革：為加強辦理員工訓練與進修，於八十年十一月設置「行員訓練中心」。八十一年間，為配合主管機關規定名稱，將「延滯放款處理中心」更名為「逾期放款處理中心」；該年九月成立「金融卡業務中心」，以促進金融卡業務之整合與推展。配合法務部推動端正政風業務，於八十二年三月函布成立「政風室」，同時廢除人事室查核單位組織編制，並追溯自八十一年九月生效。八十五年二月為配合市場趨勢，積極推展消費金融業務，並加強消費金融業務之整合，成立「消費金融中心」。為提供全方位投資理財金融服務及加強風險監控管理機制，於八十六年二月設置「金融開發中心」。八十七年一月，配合財政部修正「金融機構建立內部控制制度實施要點」，建立總稽核制度，將「稽核室」改隸董事會；是年三月，隨本行移轉民營後組織運作需要，修訂本行組織規程，將現行專責常設之任務編組納入正式組織，同時將「金融卡業務中心」、「消費金融中心」、「金融開發中心」、「政風室」分別更名為「信用卡部」、「消費金融部」、「金融開發部」、「安全室」；同年四月，為強化本行新台幣資金管理並提升操作績效，成立「財務投資部」，專責本行新台幣資金之操作運用。</p>
+              <h3>組織規模</h3>
+              <p>為因應金融環境變遷及業務拓展之需，歷年來不斷擴充資本，八十八年一月資本額為新台幣參佰貳拾柒億餘元，計分為參拾貳億餘股，為本國商業銀行中規模最大、歷史最久之民營銀行。依據一九九八年「銀行家」（THE BANKER）公布資料顯示，以第一類資本額（Tier One）大小統計，本行排名為世界第二○六名，總資產排名為一八四名。總行設於重慶南路一段，下設二十個管理單位及稽核室，營業單位國內除總行營業部、儲蓄部、國際金融業務分行外，尚有一四八家分行、十二家辦事處，共計一六三個營業單位，十家證券經紀商，遍及全省，為國內金融同業中擁有最多之服務據點及ATM之金融機構；持續不斷地進行國際化，於國外設有十六家國外分支機構，分別為關島、紐約、洛杉磯、新加坡、倫敦、法蘭克褔、香港、東京、金邊、帛琉、納閩等分行，曼谷、馬尼拉、胡志明市、吉隆坡、仰光等代表辦事處。八十六年新成立本行完全控股之加州子銀行?「FCB Taiwan California Bank」，進駐於國際大都會及金融商業中心，並成為在亞洲地區擁有最多服務據點的本國銀行；加上積極投入網路電子銀行等無形通路，逐漸形成先進綿密之全球服務網，提供顧客適時、適地的全方位金融服務。</p>
+            </div>
+          `;
+        } else if (activeTab[0] === 'marry') {
+          GALLERIES['01_marry'] = [
+            { thumb: '41.jpg', full: '41.jpg', caption: '周榮富年輕時的照片' },
+            { thumb: '37.jpg', full: '37.jpg', caption: '周榮富結婚的兒童話劇' },
+            { thumb: 'wife.jpg', full: 'wife.jpg', caption: '周榮富賢伉儷合照' }
+          ];
+          body = `
+            <div class="card article-body">
+              <h2 class="serif" style="margin-bottom:14px;">婚姻家庭</h2>
+              <p>周爺爺的婚姻觀念非常傳統，經由媒人的介紹取周陳氏為妻，周陳氏二歲喪父，家裡的生活清苦，但是周老先生也是出身寒門，周老先生在銀行上班月薪也才17.5元。向友人借200元來辦婚禮。</p>
+              <p>兩人結婚後，周老先生的奮鬥過程是大家都知道的，而周老夫人端莊賢淑、才德兼備，一路陪伴著周老先生。對於周老先生的善行極力支持，從無怨言。俗話說：「一個成功的男人背後，必有一個偉大的女性。」說的一點都沒錯。周老先生娶妻娶德的傳統觀念，或許可供現代人參考。</p>
+              <div class="thought-gallery">${GALLERIES['01_marry'].map((it, i) => renderPhotoCard(it, '01_marry', i, { matte: true })).join('')}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'photo') {
+          body = `
+            <div class="card">
+              <h2 class="serif" style="margin-bottom:8px;">日據時期照片</h2>
+              <div class="gallery-grid">${registerGallery('01_4photo', PHOTOS_01_4)}</div>
+            </div>
+          `;
+        }
+
+        return `
+          ${renderPageHeader('01 · LIFE STORY', '01 生平歷程', activeTab[2])}
+          <div class="sub-tabs">
+            ${tabs.map(([k, lbl]) => `<button type="button" class="sub-tab ${k === activeTab[0] ? 'active' : ''}" data-nav="01-${k}">${esc(lbl)}</button>`).join('')}
+          </div>
+          ${body}
+        `;
+      }
+
+      function render02() {
+        return `
+          ${renderPageHeader('02 · CHRONOLOGY', '02 大事年表（周榮富一生年表）', '02years.htm')}
+          <div class="timeline">
+            ${YEARS_DATA.map(([y, era, ev]) => `
+              <div class="timeline-item">
+                <div><span class="timeline-year">${esc(y)}</span><span class="timeline-era">${esc(era)}</span></div>
+                <div class="timeline-event">${esc(ev)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function render03(sub = 'overview') {
+        const tabs = [
+          ['overview', '總覽', '03thoutht.htm'],
+          ['edu', '教育觀', '03-1teacher_man.htm'],
+          ['life', '人生觀', '03-2life.htm'],
+          ['god', '宗教觀', '03-3god.htm'],
+          ['money', '理財觀', '03-4money.htm']
+        ];
+        const activeTab = tabs.find(t => t[0] === sub) || tabs[0];
+        let body = '';
+
+        if (activeTab[0] === 'overview') {
+          GALLERIES['03_ov'] = [{ thumb: '05-3-s.jpg', full: '05-3-s.jpg', caption: '在陽明山遠眺' }];
+          body = `
+            <div class="card">
+              <div class="quick-grid" style="margin-bottom:20px;">
+                <button type="button" class="quick-card" data-nav="03-edu"><span class="quick-card-num">03-1</span><span class="quick-card-title">教育觀</span><span class="quick-card-meta">嚴格的教育方式 / 給子女千金，不如給子女一藝</span></button>
+                <button type="button" class="quick-card" data-nav="03-life"><span class="quick-card-num">03-2</span><span class="quick-card-title">人生觀</span><span class="quick-card-meta">取之於社會用之於社會 / 富不過三代 / 尊師重道，感念施恩 / 運動才是健康的秘訣</span></button>
+                <button type="button" class="quick-card" data-nav="03-god"><span class="quick-card-num">03-3</span><span class="quick-card-title">宗教觀</span><span class="quick-card-meta">誠心念佛禮佛</span></button>
+                <button type="button" class="quick-card" data-nav="03-money"><span class="quick-card-num">03-4</span><span class="quick-card-title">理財觀</span><span class="quick-card-meta">三分之一投資不動產 / 三分之一投資股票 / 三分之一現金存在銀行</span></button>
+              </div>
+              <div class="thought-gallery">${renderPhotoCard(GALLERIES['03_ov'][0], '03_ov', 0, { matte: true })}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'edu') {
+          GALLERIES['03_edu'] = [{ thumb: '04-1.jpg', full: '04-1.jpg', caption: '04-1.jpg' }];
+          body = `
+            <div class="card article-body">
+              <h3>（1）嚴格的教育方式：</h3>
+              <p>周榮富先生的大女兒回憶說，她的父親因為接受日本教育的洗禮，從小對他們的管教就非常嚴格。日常生活中各方面都要一絲不茍，連站姿坐姿，周老先生都很注重，稍有懈殆，便會遭來指責，因此從小兄弟姐妹就養成良好的生活習慣。這種嚴格管教的態度與現在的教育觀有很大的不同。</p>
+              <h3>（2）給子女千金，不如給子女一藝：</h3>
+              <p>很多人都認為周榮富這麼有錢，他的子女一定是接收不少遺產，其實不然。周榮富先生在物質方面給孩子的只有一棟房子和一些基本開銷所需，其餘的家產都全部捐出，幫助學校興學。因此在往生後存款只剩三十萬元。</p>
+              <p>而他這子女是用心栽培子女，讓子女受良好的教育，長大後個個身具一技之長，不需靠父親的庇蔭，而能成家立業。現今兒女們都移居海外，各自擁有很好的事業。當年本校管樂團到洛杉機公演時，旅居當地的兒子也曾經前來協助，和其父親一樣熱心，從這點可看出周老先生教育的成功。</p>
+              <p>另外，周榮富先生期望自己的子孫能當醫生，因為他希望當醫生的子孫子能免費為窮苦人家義診，這是它的最大願望。俗話說：積善之家必有福報，因為有位孫子現今正在英國求學，攻讀醫學士的學位，將來定能繼承周老先生的遺志，為窮苦的人家盡一份心力。</p>
+              <div class="thought-gallery">${renderPhotoCard(GALLERIES['03_edu'][0], '03_edu', 0, { matte: true })}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'life') {
+          GALLERIES['03_life'] = [
+            { thumb: '05-1-s.jpg', full: '05-1-s.jpg', caption: '運動' },
+            { thumb: '05-2-s.jpg', full: '05-2-s.jpg', caption: '演講' },
+            { thumb: '05-3-s.jpg', full: '05-3-s.jpg', caption: '在陽明山遠眺' }
+          ];
+          body = `
+            <div class="card article-body">
+              <h3>（1）取之於社會用之於社會：</h3>
+              <p>勤儉致富的周榮富先生，在退休之後並沒有好好享受自己龐大的家產，而是學習父親樂善好施、積德蔭後之家風。在 雪公師父的指引下，將個人事業之盈餘，默默佈施給社會大眾。據大女兒和二媳婦轉述，周先生過世時，最後的存款只剩30萬元，正好足以支付喪葬費用。</p>
+              <h3>（2）富不過三代：</h3>
+              <p>周榮富先生為避免兒子們為了處理自己的家產而傷腦筋，於是成立財團法人周榮富獎學金基金會，將小愛化為大愛，基金會成立之今，已有無數的莘莘學子受惠。據大女兒和二媳婦轉述，周先生過世時，最後的存款只剩30萬元，正好足以支付喪葬費用，在此不禁佩服他的偉大胸襟。</p>
+              <h3>（3）尊師重道，感念施恩：</h3>
+              <p>周榮富先生為感念疼惜後進的老師—徐耀棠老師，退休後，每年就藉六月十七日這天，留在家中，特別追思恩師，充分表現尊師重道、知恩報本的心意。在現今功利主義充斥的社會裡，無疑是一股清流。</p>
+              <h3>（4）運動才是健康的秘訣：</h3>
+              <p>恆心、毅力是周老先生的座右銘，自銀行退休後，當時的他住在陽明山，每天半夜2、3點，利用夜深人靜的時候，到戶外散步運動風雨無阻，從不間斷。他的韌性與執著真是人世間少有。</p>
+              <div class="thought-gallery">${GALLERIES['03_life'].map((it, i) => renderPhotoCard(it, '03_life', i, { matte: true })).join('')}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'god') {
+          GALLERIES['03_god'] = [
+            { thumb: '07-1.jpg', full: '07-1.jpg', fallbacks: ['07-1-s.jpg'], caption: '禮佛' },
+            { thumb: '07-2.jpg', full: '07-2.jpg', fallbacks: ['07-2-s.jpg'], caption: '放生' },
+            { thumb: '07-4.jpg', full: '07-4.jpg', fallbacks: ['07-4-s.jpg'], caption: '行醫說明會' },
+            { thumb: '07-3.jpg', full: '07-3.jpg', fallbacks: ['07-3-s.jpg'], caption: '與眾人一起禮佛' }
+          ];
+          body = `
+            <div class="card article-body">
+              <p>周老先生40歲就開始接觸佛教，因周爺爺小時候生活困苦，必須什麼事都要靠自己，心裡是空虛和沒有安全感的。為了謀求心靈的寄託，於是誠心念佛禮佛，更在退休後搬到台中定居，追隨恩師雪公老師。每天早起誦經、拜佛從不遲到、缺席。每每有佛教的活動，一定看得到周榮富先生的身影。例如佛祖生日慶典，放生活動等。</p>
+              <p>二媳婦說：有一次他的公公道台中辦事，忘了帶所需的東西，只說幸好念珠有帶，其他的忘記了沒有關係。如果是以前，她公公一定會大發脾氣，但現在的反應竟然如此寬和，想不到佛教改變她公公的心性這麼大，真是不可置信。</p>
+              <p>在即將安詳往生前幾天，周老先生似乎有預知，不但清楚告知照顧他的兒子，遇到僕人、朋友都一一拜別、感謝，最後在十月二十六日帶著嬰兒般的笑容安詳往生。</p>
+              <div class="thought-gallery">${GALLERIES['03_god'].map((it, i) => renderPhotoCard(it, '03_god', i, { matte: true })).join('')}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'money') {
+          GALLERIES['03_money'] = [{ thumb: '01life/01-4.jpg', full: '01life/01-4.jpg', caption: '周榮富辦公的照片' }];
+          body = `
+            <div class="card article-body">
+              <p>周老先生因投資眼光獨到，做什麼生意都賺錢，從小時候賣油條，到長大從事茶葉生意，投資房地產、股票等都讓他賺了一些錢。不二法門是認真、用心，他更強調不要把雞蛋放在同一個籃子裡面，所以他分散風險投資，將三分之一的家產投資不動產，三分之一投資股票，最後的三分之一現金存在銀行，所以周先生從小時候的貧困生活，到後來的家財萬貫，完全歸功於它的獨到眼光。</p>
+              <div class="thought-gallery">${renderPhotoCard(GALLERIES['03_money'][0], '03_money', 0, { matte: true })}</div>
+            </div>
+          `;
+        }
+
+        return `
+          ${renderPageHeader('03 · PHILOSOPHY', '03 中心思想', activeTab[2])}
+          <div class="sub-tabs">
+            ${tabs.map(([k, lbl]) => `<button type="button" class="sub-tab ${k === activeTab[0] ? 'active' : ''}" data-nav="03-${k}">${esc(lbl)}</button>`).join('')}
+          </div>
+          ${body}
+        `;
+      }
+
+      function render04(sub = 'overview') {
+        const tabs = [
+          ['overview', '總覽', '04reward.htm'],
+          ['fund', '基金會章程', '04-1.htm'],
+          ['lfes', '榮富國小 (24)', '04-2.htm'],
+          ['scps', '新莊國小孫鳳堂 (8)', '04-3.htm'],
+          ['hcjh', '新莊國中金水堂 (4)', '04-4.htm'],
+          ['hfu', '華梵大學', '04-5.htm']
+        ];
+        const activeTab = tabs.find(t => t[0] === sub) || tabs[0];
+        let body = '';
+
+        if (activeTab[0] === 'overview') {
+          body = `
+            <div class="card">
+              <div class="quick-grid">
+                <button type="button" class="quick-card" data-nav="04-fund"><span class="quick-card-num">（1）</span><span class="quick-card-title">設立財團法人周榮富獎學金基金會</span></button>
+                <button type="button" class="quick-card" data-nav="04-lfes"><span class="quick-card-num">（2）</span><span class="quick-card-title">捐五千萬幫助榮富國小興學</span></button>
+                <button type="button" class="quick-card" data-nav="04-scps"><span class="quick-card-num">（3）</span><span class="quick-card-title">新莊國小(孫鳳堂體育館、司令台)</span></button>
+                <button type="button" class="quick-card" data-nav="04-hcjh"><span class="quick-card-num">（4）</span><span class="quick-card-title">新莊國中金水堂體育館</span></button>
+                <button type="button" class="quick-card" data-nav="04-hfu"><span class="quick-card-num">（5）</span><span class="quick-card-title">華梵大學－捐一千五百萬幫助華梵大學興學，造福石碇鄉的學子</span></button>
+              </div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'fund') {
+          body = `
+            <div class="card article-body">
+              <p><strong>一.前身 ─ ─ 周榮富獎助基金會</strong></p>
+              <p>▲ 僅辦理濟助貧戶子弟講學金</p>
+              <p><strong>二.民國七十九年正式成立，組織董事會，訂定「財團法人周榮富獎助學金會章程」</strong></p>
+              <p><strong>三.章程（民國八十四年修正）</strong></p>
+              <h3>第一章 總則</h3>
+              <p>第一條　本基金會定名為「財團法人周榮富獎助學金文教基金會」（以下簡稱本會）。</p>
+              <p>第二條　本會以舉辦獎助優秀清寒子弟及協助政府推行中華文化，培育人才之各種文教事業為宗旨。</p>
+              <p>第三條　一.本會主事務所設於台北縣新莊市新興街九十八巷九號五樓。　二.分事務所設於台中市民生路九巷三十二號。</p>
+              <p>第四條　本會之財產由周榮富先生捐助，財產總額為新台幣二千五百萬元整</p>
+              <h3>第二章 業務</h3>
+              <p>第五條　本會得視實際需要及財力狀況辦理左列各種事業：<br>一、濟助清寒學生就學資金。<br>二、獎助清寒、優秀子弟獎學金。<br>三、其他各種獎（濟）助金（含急難救助），或興辦（捐助）各種教育文化公益事業。<br>本會辦理前項各種事業應擬定計畫經董事會通過後實施</p>
+              <h3>第三章 董事</h3>
+              <p>第六條　本會置董事九至十五人，組成董事會。第一屆董事由捐助人遴聘熱心社會慈善事業及本會有關人士擔任之；第二屆以後董事由前一屆董事會聘之。</p>
+              <p>第七條　本會董事任期三年，連聘得連任，如再任期內因故出缺時，由董事會另行聘任，其任期以補足原任董事之任期為限。<br>每屆董事任期屆滿三個月前，董事會應召集會議，改聘下屆董事；新舊任董事並應按時交接。</p>
+              <p>第八條　本會董事互選一人為董事長，綜理會務，對外代表本會。<br>前項董事均無給職，但董事長、董事經常到會辦公或因會晤出差者，得在預算內之給交通、差旅費。</p>
+              <p>第九條　本會董事會職權如左;<br>一.基金之籌集、管理及運用。<br>二.董事之遴聘及解聘。<br>三.內部組織之制定及管理。<br>四.本會總幹事及總稽核之任免。<br>五.業務計劃之審核及推行。<br>六.年度收支預算及決算之審定。<br>七.獎助事項之處理及有關辦法之審定。<br>八.其他重要事項之擬議或決議。</p>
+              <p>第十條　本會董事會每年至少開會兩次，如董事長認為必要或有三分之一以上之董事提議，得召集臨時會議。<br>前項會議必要時得由董事長指定有關人員出席。</p>
+              <p>第十一條　本會董事長會會議由董事長召集，並為主席；如董事長因事缺席或所議事項與董事長自身有關係需迴避時，得推舉董事一人為主席。</p>
+              <p>第十二條　本會董事會會議需有董事過半數之出席方得開會，出席董事過半數之同意方得決議，應有三分之二以上董事之出席，以董事總額過半數之同意，並報經主管機關核准後進行之。<br>一. 本章程之變更。<br>二. 不動產之處分。<br>三. 解散。<br>前項重要事項之討論，應於會議前十日，將議程通知各董事，並申報主管機關派員列席。</p>
+              <h3>第四張 總幹事 、 總稽核</h3>
+              <p>第十三條　本會置總幹事一人，依董事會決定之方針及賦與之職權綜理會務。<br>本會置總稽核藝人，負責本會財務處理之稽核事項。<br>總幹事、總稽核均由董事長遴選提經董事會議通過後聘任，任期三年，連聘得連任。</p>
+              <h3>第五張 經費及結算</h3>
+              <p>第十四條　本會經費基金孳息，及法人成立後所得捐贈撥充之為原則。非經董事會之決議及主管機關許可，不得處分原有基金。</p>
+              <p>第十五條　本會以每年一月一日至十二月三十一日為業務集會計年度，每年一月底前，董事會應會審定下列事項，報主管機關核備。<br>一、 上年度工作報告及經費決算。<br>二、 本年度工作報告及經費預算。<br>三、 財產清算。</p>
+              <h3>第六張 附則</h3>
+              <p>第十六條　本會係永久性質，如因故解散時，其賸餘財產不得歸屬於任何個人或營利團體。<br>應歸屬於所在地慈善團體或自治團體充為第二條及第四條所定事業之用。</p>
+              <p>第十七條　本章程未規定事項,悉依有關法令之規定辦理。</p>
+              <p><strong>四.創辦人:周榮富 先生</strong></p>
+              <p><strong>五.董事長：周智信 先生 | 總幹事：洪燦楠 先生 | 董事：黃林玲玲 女士、尤桃園 先生、蔡深淵 先生、葉義賢 先生、蔡家福 先生、邱啟輝 先生、楊奕清 先生、周勝彥 先生、陳鸞嬌 女士、周五常 先生、簡盛義 先生、李欽銘 先生、周永生 先生</strong></p>
+            </div>
+          `;
+        } else if (activeTab[0] === 'lfes') {
+          body = `
+            <div class="card">
+              <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">學校網址 <a href="https://www.lfes.ntpc.edu.tw" target="_blank" rel="noopener noreferrer">https://www.lfes.ntpc.edu.tw</a></p>
+              <div class="gallery-grid">${registerGallery('04_2', PHOTOS_04_2)}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'scps') {
+          body = `
+            <div class="card">
+              <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">新莊國小網址 <a href="http://www.scps.tpc.edu.tw" target="_blank" rel="noopener noreferrer">http://www.scps.tpc.edu.tw</a></p>
+              <p>• 孫鳳堂是為了紀念周榮富的母親周陳孫鳳而建立的。</p>
+              <p>• 另外還出資新建司令台，並題字。</p>
+              <div class="gallery-grid">${registerGallery('04_3', PHOTOS_04_3)}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'hcjh') {
+          body = `
+            <div class="card">
+              <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">新莊國中網址 <a href="http://www.hcjh.tpc.edu.tw/" target="_blank" rel="noopener noreferrer">http://www.hcjh.tpc.edu.tw</a></p>
+              <p>• 金水堂是為了記念周榮富的父親周金水而建立的。</p>
+              <div class="gallery-grid">${registerGallery('04_4', PHOTOS_04_4)}</div>
+            </div>
+          `;
+        } else if (activeTab[0] === 'hfu') {
+          GALLERIES['04_5'] = [{ thumb: '04-5-1mapguide.gif', full: '04-5-1mapguide.gif', caption: '華梵大學（04-5-1mapguide.gif）' }];
+          body = `
+            <div class="card">
+              <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">華梵大學網址 <a href="http://www.hfu.edu.tw/" target="_blank" rel="noopener noreferrer">http://www.hfu.edu.tw/</a></p>
+              <div style="max-width:640px;">${renderPhotoCard(GALLERIES['04_5'][0], '04_5', 0)}</div>
+            </div>
+          `;
+        }
+
+        return `
+          ${renderPageHeader('04 · PHILANTHROPY', '04 回饋鄉里', activeTab[2])}
+          <div class="sub-tabs">
+            ${tabs.map(([k, lbl]) => `<button type="button" class="sub-tab ${k === activeTab[0] ? 'active' : ''}" data-nav="04-${k}">${esc(lbl)}</button>`).join('')}
+          </div>
+          ${body}
+        `;
+      }
+
+      function render05() {
+        GALLERIES['05_pic'] = [{ thumb: '05-02.jpg', full: '05-02.jpg', caption: '周榮富挑菜' }];
+        return `
+          ${renderPageHeader('05 · MESSAGE', '05 周爺爺的叮嚀', '05jf.htm')}
+          <div class="card article-body">
+            <p><strong>人生在世，最可貴的就是：</strong></p>
+            <ul style="margin:0 0 16px 24px;">
+              <li>能夠感恩不忘本。</li>
+              <li>生平的願望能一一實現。</li>
+            </ul>
+            <p>我的二項恰恰好都完成，是最感到欣慰。之所以能完成是因為因為我向來都堅持以下的原則在做事，將它說出來，何大家互相參考、鼓勵。</p>
+            <h3>第一、人要飲水思源、回饋鄉里。</h3>
+            <p>我出生在新莊，雖然現在住台中，帶是只要新莊故鄉需要出錢出力的事項，我總是盡量配合，希望新莊會更好。</p>
+            <h3>第二、人要勤儉認真打拼，才會致富。</h3>
+            <p>因為我小時後家境貧苦，無法讀書，完全靠自己賣油條半工半讀，一文一錢省下來的，省下來錢在跟會，買股票，因此才累積下財富。</p>
+            <h3>第三、吃得苦中苦，方能成為人上人。</h3>
+            <p>我小時後賣油條錢賺得少，且非常艱苦喔！可是我不怕，每天很早就出門去賣，因為我還要趕到學校讀書，雖然常常遲到，會挨老是罵，但是仍要趕到，我知道只有認真讀書，將來才會出頭。</p>
+            <h3>第四、為人處事孝順父母，尊師重道。</h3>
+            <p>雖然我的家境不好，無錢上學，但是我的父母仍然讓我讀書，所以我對我的父母很感恩，而且在我讀書時，對我最照顧的就是徐老師，因此，每，對我最照顧的就是徐老師，因此，在每年六月十七日我不出門就是為紀念徐老師。如今雖然社會變遷很大，每人都有機會上學，但是我想基本的做人做事的原則，應該是不會變的，希望大家能瞭解接受！</p>
+            <p style="text-align:right; font-family:var(--font-serif); font-weight:700; margin-top:20px;">周榮富　謹記</p>
+            <div style="max-width:400px; margin-top:20px;">${renderPhotoCard(GALLERIES['05_pic'][0], '05_pic', 0)}</div>
+          </div>
+        `;
+      }
+
+      function render06() {
+        return `
+          ${renderPageHeader('06 · PHOTO GALLERY', '06 生活照片（24 張）', '06-1.htm')}
+          <div class="gallery-grid">${registerGallery('06_all', PHOTOS_06)}</div>
+        `;
+      }
+
+      function render07(sub = 'speech') {
+        const tabs = [
+          ['speech', '致周爺爺感恩辭', 'student-1.htm'],
+          ['cards', '小朋友感謝卡 (12張)', '07-1.htm']
+        ];
+        const activeTab = tabs.find(t => t[0] === sub) || tabs[0];
+        let body = '';
+        if (activeTab[0] === 'speech') {
+          GALLERIES['07_sp'] = [
+            { thumb: '06/06-02_tm.jpg', full: '06/06-02.jpg', caption: '06/06-02.jpg' },
+            { thumb: '06/40_tm.jpg', full: '06/40.jpg', caption: '06/40.jpg' }
+          ];
+          body = `
+            <div class="card article-body">
+              <h2 class="serif" style="margin-bottom:14px;">致 周爺爺感恩辭</h2>
+              <p>在人生的旅途中，陪伴這我們茁壯、成長的貴人不勝枚舉。除了父母、師長之外，還有一位我們生命中非常重要的恩人。</p>
+              <p>在生命的大愛裡能激起你我心中陣陣漣漪，感懷、思念而翹楚仰慕的耆老賢達，他，不是別人，他就是我們敬愛的周榮富爺爺！雖然我們和周爺爺沒有絲毫的血緣關係，但是他賜給我們榮富國小三千多個惜福的孩子們至真至善的關懷。</p>
+              <p>縱使在這物慾橫流，唯利是從而冷漠疏離的社會裡，周爺爺卻能慷慨解囊，捐出伍仟萬元設立榮富國小，培養新秀賢哲，造福新莊無數莘莘學子。因此我們的前縣長林豐正先生感懷您興學的義舉，把學校命名為榮富國小，永遠垂念您的高風亮節。</p>
+              <p>每年，只要您的健康情形許可，您都會專程撥冗回來看我們，來探望您在新莊的三千多個純真的子孫。還記得前年，您到新莊來看我們的時候，還意氣風發、神采奕奕的叮嚀我們要懂得感恩，要懂得「捨」與「得」。演講的語調更是鏗鏘有力，和藹中充滿自信，慈祥中充滿智慧，詼諧幽默中充滿灑脫，大家儒沐在您的風範中感動莫名。往是歷歷猶在眼前，您殷殷的關切猶在耳畔。</p>
+              <p>您的一生，就彷如一個傳奇的故事！縱使生活困蹇，賣油條為生，依然奮發努力，勤儉持家，積極進取，勤勉向學。您常感念徐耀棠老師的相助，念及師恩，您總在每年的六月十七日都足不出戶。常思服務鄉梓情懷，念念不忘要做榮富的永久義工。心繫新莊，濟貧救困不遺餘力。周爺爺！您的真，造就千萬之福；您的善，豐渥多少人間的至情；您的美，幻化成千古永恆的生命謳歌。</p>
+              <p>我們不曾忘記，您要我們吃得苦中苦，方為人上人。</p>
+              <p>我們不曾忘記，您要我們孝順父母，尊師重道，有「捨」有「得」。</p>
+              <p>我們也不曾忘記，您要我們勤儉認真，飲水思源。</p>
+              <p>我們更不曾忘記，您要我們擦亮榮富的「金字招牌」。</p>
+              <p>涼涼的秋意，牽動著我們心湖上難以割捨的離愁別緒。</p>
+              <p>人生的無常，奏起生離死別的無情輓歌。別了！周爺爺！我們會把您的大愛的種籽，承先啟後的撒播到社會的每一個角落。周爺爺！縱使人生有限，使物換星移，縱使天人永隔，您的精神永遠與我們同在。</p>
+              <p>輝燦始於力耕，驚蟄使生命躍動。回首前塵，涓涓浩恩，思之切切；溫馨大愛，傳為佳話，永垂千古！謹獻上我們感恩的心。</p>
+              <p style="text-align:right; font-weight:700; margin-top:16px;">台北縣新莊市榮富國小　　學生代表：黃柏瑋　謝玟伶　敬悼</p>
+              <div class="gallery-grid" style="max-width:460px;">${GALLERIES['07_sp'].map((it, i) => renderPhotoCard(it, '07_sp', i)).join('')}</div>
+            </div>
+          `;
+        } else {
+          GALLERIES['07_cards'] = THANKS_CARDS.map(c => ({ thumb: c.thumb, full: c.full, caption: `${c.text} —— ${c.sign}` }));
+          body = `
+            ${THANKS_CARDS.map((c, idx) => `
+              <article class="thanks-card">
+                <div class="thanks-card-img" data-lb-group="07_cards" data-lb-idx="${idx}" role="button" tabindex="0">
+                  <img src="${asset(c.thumb)}" alt="${esc(c.sign)}" loading="lazy"
+                       onerror="this.parentElement.innerHTML='<div class=&quot;img-fallback&quot;><span>圖片載入失敗</span><span>${esc(asset(c.thumb))}</span></div>'" />
+                </div>
+                <div>
+                  <p style="line-height:1.85;">${esc(c.text)}</p>
+                  <div class="thanks-card-sign">${esc(c.sign)}</div>
+                </div>
+              </article>
+            `).join('')}
+          `;
+        }
+
+        return `
+          ${renderPageHeader('07 · STUDENTS TRIBUTE', '07 學生感恩詞', activeTab[2])}
+          <div class="sub-tabs">
+            ${tabs.map(([k, lbl]) => `<button type="button" class="sub-tab ${k === activeTab[0] ? 'active' : ''}" data-nav="07-${k}">${esc(lbl)}</button>`).join('')}
+          </div>
+          ${body}
+        `;
+      }
+
+      function render08() {
+        GALLERIES['08_p'] = [
+          { thumb: 'photo/01.jpg', full: 'photo/01.jpg', caption: '第一任校長 謝蕙如' },
+          { thumb: 'photo/02.jpg', full: 'photo/02.jpg', caption: '第二任校長 陳鸞嬌' },
+          { thumb: 'photo/03.jpg', full: 'photo/03.jpg', caption: '第三任校長 張瑞寶' },
+          { thumb: 'photo/04.jpg', full: 'photo/04.jpg', caption: '現任校長 陳百川' },
+          { thumb: '06/06-03_tm.jpg', full: '06/06-03.jpg', caption: '06/06-03.jpg' },
+          { thumb: '06/06-12_tm.jpg', full: '06/06-12.jpg', caption: '06/06-12.jpg' },
+          { thumb: 'thank_tm.JPG', full: 'thank_tm.JPG', caption: 'thank_tm.JPG' }
+        ];
+        return `
+          ${renderPageHeader('08 · PRINCIPALS TRIBUTE', '08 歷任校長感恩詞', '08principal.htm')}
+
+          <article class="card article-body">
+            <div class="principal-header">
+              <img class="principal-avatar" src="${asset('photo/01.jpg')}" alt="謝蕙如校長" data-lb-group="08_p" data-lb-idx="0" loading="lazy" />
+              <div>
+                <div class="page-kicker">第一任校長　(民國77年~83年7月)</div>
+                <h2 class="serif">謝蕙如 — 企業家菩薩心</h2>
+                <a class="orig-link-btn" style="margin-top:8px;" href="${origUrl('principal-1.htm')}" target="_blank" rel="noopener noreferrer">principal-1.htm ↗</a>
+              </div>
+            </div>
+            <p>公務之餘，環顧辦公室週遭，視線觸及牆面賀匾：</p>
+            <div class="plaque-box">
+              「謝校長蕙如創設榮富國小六年有成<br>
+              對地方教育暨本基金會貢獻良多<br>
+              值茲榮昇不勝依依謹此敬申謝忱<br>
+              <strong>響和嘉聲</strong><br>
+              財團法人周榮富獎助學金基金會<br>
+              創辦人周榮富・董事長周智信 敬賀<br>
+              中 華 民 國 八十三 年 八 月 二十 日」
+            </div>
+            <p>每每感嘆，個人何其榮幸，能獲得周老先生叔侄的鼓勵和祝福。</p>
+            <p>頃獲忠建老師電話邀稿，更加思及過往，個人感佩周老先生經營家庭生活直臻「鰜鰈情深  父慈子孝  兄友弟恭」之境、對社區鄉里懷抱「企業家菩薩心   報恩回饋桑梓」情懷、對提攜後進不忘「愛屋及烏  幼吾幼以及人之幼」胸襟，周老先生「嚴以律己  寬以待人」之高貴情懷、高?品德深獲美譽。</p>
+            <p>自始至今，個人多少受周老先生感召，秉持敦厚治校理念，一路行來兢兢業業，忠建老師邀稿，感觸良多，限於篇幅，為文雖短意義深長。</p>
+            <p style="text-align:right; font-weight:700;">謝蕙如 感恩</p>
+          </article>
+
+          <article class="card article-body">
+            <div class="principal-header">
+              <img class="principal-avatar" src="${asset('photo/02.jpg')}" alt="陳鸞嬌校長" data-lb-group="08_p" data-lb-idx="1" loading="lazy" />
+              <div>
+                <div class="page-kicker">第二任校長　(民國83年~87年7月)</div>
+                <h2 class="serif">陳鸞嬌 — 永懷周榮富（內文標題：永懷周榮富老先生）</h2>
+                <a class="orig-link-btn" style="margin-top:8px;" href="${origUrl('principal-2.htm')}" target="_blank" rel="noopener noreferrer">principal-2.htm ↗</a>
+              </div>
+            </div>
+            <p>記得是在民國八十五年，學校因學生人數不斷的增加，孩子的活動空間明顯不足，所以，積極向縣府爭取籌建「學生活動中心」。周老先生得知這項消息之後，風塵僕僕地從台中來到新莊，並帶了五張定期儲金，每張金額新台幣三百萬元，希望學校在爭取到興建「學生活動中心」的經費後，願意將這一千伍佰萬元捐給榮富國小，作為充實內部軟硬體設備之用。令人驚訝的是，這五張定期儲金原來是周老先生要留給兒子的，所以五張定存單上面，分別寫著五個兒子的名字；但是，周老先生卻提領出來要捐給學校，這樣的興學精神真是令人佩服。後來，學校因爭取「學生活動中心」未果，遂使這樁美事落空，頗感遺憾！</p>
+            <p>八十五年夏天，我專程前往台中拜訪周老先生。想像老先生的住所一定是金碧輝煌的豪華別墅，沒想到按圖索驥，映入眼簾的是間平常的屋子；迎面而來的是仙風道骨、身著一襲青衣的周老先生，完全看不出是億萬身價的富翁。中午用餐時，周老先生還是粗茶淡飯，而我們則是便當果腹。從這些小地方來看，周老先生對自己可以說是克勤克儉，從不享受。而所節省下來的錢，則是大把大把的捐給需要的人。一位自小家境貧窮的人，經過不斷努力奮鬥，以公務人員起家，卻可以累積數十億的財富，實屬不易。更難得的是他把這些血汗錢「取之於社會，用之於社會」，佈施給需要的人，自己還是過著儉樸、簡約的生活。</p>
+            <p>俗語說：「富不過三代。」周老先生的兒女在如此富裕環境中，卻十分爭氣，個個都傑出。即使兒子們都移居國外，但每個月還是都會輪流回來照顧父親。自始至終，從沒請過外勞或傭人，完全不假手他人。民國八十六年，本校管樂團到洛杉機做音樂交流，周老先生的公子也特別前來關心，給予協助。由此可知周老先生的教育可以說是相當成功。</p>
+            <p>感懷周老先生的義行，也期盼所有榮富國小的孩子，都能受周老先生的精神感召，繼續發揚周老先生熱愛鄉里、回饋鄉里的情懷，為我們的社會創造出更多的周榮富。</p>
+            <div style="max-width:260px; margin:12px 0;">${renderPhotoCard(GALLERIES['08_p'][4], '08_p', 4)}</div>
+            <p style="text-align:right; font-weight:700;">第二任校長 陳鸞嬌</p>
+          </article>
+
+          <article class="card article-body">
+            <div class="principal-header">
+              <img class="principal-avatar" src="${asset('photo/03.jpg')}" alt="張瑞寶校長" data-lb-group="08_p" data-lb-idx="2" loading="lazy" />
+              <div>
+                <div class="page-kicker">第三任校長　(民國87年~92年2月)</div>
+                <h2 class="serif">張瑞寶 — 永懷周榮富老先生</h2>
+                <a class="orig-link-btn" style="margin-top:8px;" href="${origUrl('principal-3.htm')}" target="_blank" rel="noopener noreferrer">principal-3.htm ↗</a>
+              </div>
+            </div>
+            <p>中華民國九十一年十月二十六日（農曆九月二十一日）星期六上午九時二十分，我們敬愛的周榮富老先生在莊嚴佛號助念聲中往生了。消息傳來，心中有說不出悲傷與不捨。</p>
+            <p>還記得初次拜訪周老先生是在民國87年台中縣的菩提仁愛之家，那時他已經不良於行，但是精神仍然不錯，說話鏗鏘有力，待人親切和藹，話語中除了感謝學校團隊努力創造榮富校譽外，不忘提醒我們要繼續擦亮金字招牌，還說等他腳好了，要回榮富國小當義工，我深深感覺他對榮富的關心與用心，我孺沐在他長者的風範中，此後我一直仿效他的精神來辦學。</p>
+            <p>周老先生自幼生活困頓，但他本著恆心毅力，突破困難與阻礙，又得到老師徐耀棠先生的協助與鼓勵，才能順利完成學業，成為銀行界翹楚、在他事業成功之餘，不忘回饋鄉梓、行善助人，陸續捐資興建「孫鳳堂」、「金水堂」及「榮富國小」……等，並創設「周榮富獎助學金」，這種精神讓我佩服不已。</p>
+            <p>得知周老先生往生之消息，我們強忍住悲痛，小朋友們寫感恩信給周爺爺，老師們製作了一大型看板，周邊美邊鑲有「永」懷心念、「懷」抱宇宙，「周」遊寰宇、「榮」享天年、「富」藏愛心、「老」新莊人、「先」賢精神、「生」生不息的字樣，中間簽上全體老師的姓名。將它帶往公祭現場，獻上我們的祝福。另有謝玟伶及黃柏瑋兩位同學朗誦追思文，同時由本校絃樂團小朋友演奏「感恩曲」，在哀淒的樂聲中表達對周老先生的感恩與懷念。</p>
+            <p>如今周老先生雖已登西方極樂世界。但我相信他所資助過的學生，一定會繼續發揚他所遺留人間的偉大情操，就如一粒麥子若掉在地上死了，會結出許多粒麥子來一樣。讓我們學習周老先生的善良與慈悲，做善是結善緣，多關心多照顧周遭的人，讓「愛」永遠循環不息，以促進社會的祥和。</p>
+            <div class="gallery-grid" style="max-width:480px;">${renderPhotoCard(GALLERIES['08_p'][5], '08_p', 5)}${renderPhotoCard(GALLERIES['08_p'][6], '08_p', 6)}</div>
+            <p style="text-align:right; font-weight:700;">榮富國小前校長 張瑞寶</p>
+          </article>
+
+          <article class="card article-body">
+            <div class="principal-header">
+              <img class="principal-avatar" src="${asset('photo/04.jpg')}" alt="陳百川校長" data-lb-group="08_p" data-lb-idx="3" loading="lazy" />
+              <div>
+                <div class="page-kicker">現任校長　(民國92年~至今)</div>
+                <h2 class="serif">陳百川 — 愛人勝已</h2>
+                <a class="orig-link-btn" style="margin-top:8px;" href="${origUrl('principal-4.htm')}" target="_blank" rel="noopener noreferrer">principal-4.htm ↗</a>
+              </div>
+            </div>
+            <div class="plaque-box">
+              永懷周榮富老先生:<br>
+              <strong>愛人勝已情無盡</strong><br>
+              <strong>黌宮巍然永傳心</strong><br>
+              <span style="font-size:0.9rem;">校長 陳百川　2003.12.25于榮富國小</span>
+            </div>
+          </article>
+        `;
+      }
+
+      function render09() {
+        const stories = [
+          { text: '（1）周老先生的父親是個古道熱腸，樂於助人的善心人士。他的父親幫人做灶，賺取微薄的工資維生，但他會拿出五分之三的工資買”雷公散”（胃腸藥），去幫助窮苦需要幫助的人。周榮富先生從小就受到父親的善舉所影響，勤儉致富後，將小愛化為大愛，幫助更多需要幫助的人。', src: 'asf/father.mp4', orig: '09-1.htm' },
+          { text: '（2）17歲國小畢業後，周榮富先生繼續在成淵國中半工半讀，一直到高中畢業，那時新莊是個碼頭，周爺爺必須搭渡船去上學，馬路是泥土路，走路回家的時候，他捨不得穿鞋子，將鞋子吊在脖子上，打赤腳回家。後來向人買了一部腳踏車代步，情況有改善，可是泥土路的灰塵滿天飛，周爺爺不怕辛苦，一直唸到高中畢業（相當於現在的五專）。', src: 'asf/lfes_02.mp4', orig: '09-2htm.htm' },
+          { text: '（3）小時候的周爺爺非常窮困，曾因肚子餓的受不了，偷吃別人的便當。晚年學習佛法時，常因此事而耿耿於懷。最後在雪公老師的開導下，才說出這段往事，經過老師的安慰後，才漸漸釋懷。由此可見周老先生的高道德標準。', src: 'asf/lfes_03.mp4', orig: '09-3htm.htm' },
+          { text: '（4）周老先生的大女兒說：當初在建榮富國小時，她父親的身體非常不好，隨時有可能離開人世，於是周老先生向佛祖懇求，再給他一年的時間，只要榮富國小興建完成，他就可以安心的離開，結果周老先直到95歲的高齡才安詳往生，這是好心有好報的最佳例證。', src: 'asf/lfes_04.mp4', orig: '09-4htm.htm' }
+        ];
+        return `
+          ${renderPageHeader('09 · STORIES & ANIMATIONS', '09 生活小故事（含 4 部動畫）', '09story.htm')}
+          ${stories.map(s => `
+            <article class="card article-body">
+              <p>${esc(s.text)}</p>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:8px;">
+                <span style="font-size:0.84rem; color:var(--text-muted);">觀賞動畫（Flash／MP4 影片）</span>
+                <a class="orig-link-btn" href="${origUrl(s.orig)}" target="_blank" rel="noopener noreferrer">原版影片頁 (${esc(s.orig)}) ↗</a>
+              </div>
+              <div class="video-box">
+                <video controls playsinline preload="metadata">
+                  <source src="${asset(s.src)}" type="video/mp4" />
+                  您的瀏覽器不支援 HTML5 影片播放
+                </video>
+              </div>
+            </article>
+          `).join('')}
+        `;
+      }
+
+      function render10(sub = 'c1') {
+        const activeGroup = CLIPS_GROUPS.find(g => g.id === sub) || CLIPS_GROUPS[0];
+        return `
+          ${renderPageHeader('10 · NEWS CLIPPINGS', '10 剪報資料（46 張）', activeGroup.orig)}
+          <div class="sub-tabs">
+            ${CLIPS_GROUPS.map(g => `<button type="button" class="sub-tab ${g.id === activeGroup.id ? 'active' : ''}" data-nav="10-${esc(g.id)}">${esc(g.label)}</button>`).join('')}
+          </div>
+          <div class="card">
+            <h2 class="serif" style="margin-bottom:8px;">${esc(activeGroup.label)}</h2>
+            <div class="gallery-grid">${registerGallery('10_' + activeGroup.id, activeGroup.items, { matte: true })}</div>
+          </div>
+        `;
+      }
+
+      function render11(sub = 's1') {
+        const activeScene = STAGE_SCENES.find(s => s.id === sub) || STAGE_SCENES[0];
+        return `
+          ${renderPageHeader('11 · STAGE DRAMA', '11 舞台劇（6 部影片、72 張劇照）', activeScene.orig)}
+          <div class="notice-banner">
+            <strong class="serif">人間至情 大地至真</strong>（生命原始的驚蟄兒童劇）<br>
+            由榮富師生共同演出，地點新莊市藝文活動中心，八十八年三月二十日晚上７：００
+          </div>
+          <div class="sub-tabs">
+            ${STAGE_SCENES.map(s => `<button type="button" class="sub-tab ${s.id === activeScene.id ? 'active' : ''}" data-nav="11-${esc(s.id)}">${esc(s.title)}</button>`).join('')}
+          </div>
+          <div class="card">
+            <h2 class="serif" style="margin-bottom:14px;">${esc(activeScene.heading || activeScene.title)}</h2>
+            ${activeScene.videos.length ? activeScene.videos.map(v => `
+              <div style="margin-bottom:20px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                  <strong class="serif">${esc(v.label)}</strong>
+                  <a class="orig-link-btn" href="${origUrl(v.orig)}" target="_blank" rel="noopener noreferrer">原版影片頁 (${esc(v.orig)}) ↗</a>
+                </div>
+                <div class="video-box">
+                  <video controls playsinline preload="metadata">
+                    <source src="${asset(v.src)}" type="video/mp4" />
+                    您的瀏覽器不支援 HTML5 影片播放
+                  </video>
+                </div>
+              </div>
+            `).join('') : ''}
+            <h3 class="serif" style="margin:18px 0 6px;">劇照（${activeScene.photos.length} 張）</h3>
+            <div class="gallery-grid">${registerGallery('11_' + activeScene.id, activeScene.photos)}</div>
+          </div>
+        `;
+      }
+
+      let activityFilter = 'all';
+
+      function render12(sub = 'team') {
+        const tabs = [
+          ['team', '團隊成員 (8人)', '12group.htm'],
+          ['activity', '活動紀錄照片 (32張)', '10-1/10-1.htm']
+        ];
+        const activeTab = tabs.find(t => t[0] === sub) || tabs[0];
+        let body = '';
+
+        if (activeTab[0] === 'team') {
+          const teachers = [
+            { img: '12/051.JPG', role: '企畫、製作', name: '蔡慶耀', lines: ['姓名：蔡慶耀', '星座：巨蟹座', '興趣：運動', '最喜歡做的事情：看電視'] },
+            { img: '12/054.JPG', role: '網頁、聯絡', name: '陳忠建', lines: ['姓名：陳忠建', '星座：射手座', '興趣：玩電腦', '最喜歡做的事情：寫書法'] },
+            { img: '12/053.JPG', role: '網頁、動畫', name: '歐展嘉', lines: ['姓名：歐展嘉', '星座：摩羯座', '興趣：玩電腦', '最喜歡做的事情：玩電腦'] }
+          ];
+          const students = [
+            { img: '12/046.JPG', name: '余奕霈', lines: ['姓名：余奕霈', '星座：處女座', '興趣：玩GAME', '偶像：周杰倫', '最喜歡做的事情：騎腳踏車'] },
+            { img: '12/049.JPG', name: '陳世宏', lines: ['姓名:陳世宏', '星座:巨蟹座', '興趣:睡覺', '偶象:劉松洵', '最喜歡做的事：睡覺.喝水.吃飯.(吃喝拉撒睡)'] },
+            { img: '12/048.jpg', name: '劉松洵', lines: ['姓名：劉松洵', '星座：水瓶座', '興趣：打籃球,玩電腦', '偶象：周杰倫', '最喜歡做的事：上網聊天'] },
+            { img: '12/047.JPG', name: '沈信弘', lines: ['姓名：沈信弘', '星座：獅子座', '興趣：打球、玩電腦、跑步', '偶像：5566', '最喜歡做的事情：玩電腦、騎腳踏車、運動'] },
+            { img: '12/050.JPG', name: '歐懿慧', lines: ['姓名：歐懿慧', '星座：水瓶座', '興趣：看書、看電視、玩電腦遊戲、運動、畫圖、唱歌、寫故事', '偶像：李連杰', '最喜歡做的事情：看書、看電視、玩電腦遊戲、運動、畫圖、唱歌、寫故事'] }
+          ];
+          GALLERIES['12_team'] = [...teachers, ...students].map(m => ({ thumb: m.img, full: m.img, caption: m.name }));
+
+          body = `
+            <h3 class="serif" style="margin-bottom:8px;">指導老師：蔡慶耀、陳忠建、歐展嘉</h3>
+            <div class="team-grid" style="margin-bottom:28px;">
+              ${teachers.map((t, i) => `
+                <div class="team-card">
+                  <div class="team-photo" data-lb-group="12_team" data-lb-idx="${i}">
+                    <img src="${asset(t.img)}" alt="${esc(t.name)}" loading="lazy"
+                         onerror="handleImgFallback(this)" />
+                  </div>
+                  <div class="team-info">
+                    <span class="team-role">${esc(t.role)}</span>
+                    <div>${t.lines.map(l => esc(l)).join('<br>')}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <h3 class="serif" style="margin-bottom:8px;">參加學生：歐懿慧、陳世宏、劉松洵、沈信弘、余奕霈</h3>
+            <div class="team-grid" style="margin-bottom:24px;">
+              ${students.map((s, i) => `
+                <div class="team-card">
+                  <div class="team-photo" data-lb-group="12_team" data-lb-idx="${i + 3}">
+                    <img src="${asset(s.img)}" alt="${esc(s.name)}" loading="lazy"
+                         onerror="handleImgFallback(this)" />
+                  </div>
+                  <div class="team-info">
+                    <div>${s.lines.map(l => esc(l)).join('<br>')}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" class="quick-card" style="width:100%;" data-nav="12-activity">
+              <span class="quick-card-num">10-1/10-1.HTM</span>
+              <span class="quick-card-title">活動記錄照片（共 32 張）→</span>
+              <span class="quick-card-meta">包含孫鳳堂、新莊國小、金水堂、老街慈佑宮、廣福宮實地走訪與上網製作網頁紀錄</span>
+            </button>
+          `;
+        } else {
+          const filterOpts = [
+            ['all', '全部（32）'],
+            ['visit', '實地走訪（23）'],
+            ['making', '網頁製作與上網（9）']
+          ];
+          const visitList = activityFilter === 'making' ? [] : ACTIVITY_PHOTOS_VISIT;
+          const makingList = activityFilter === 'visit' ? [] : ACTIVITY_PHOTOS_MAKING;
+
+          GALLERIES['12_activity'] = [...visitList, ...makingList];
+          const offsetMaking = visitList.length;
+
+          body = `
+            <div class="sub-tabs" style="border-bottom:none; margin-bottom:16px; padding-bottom:0;">
+              ${filterOpts.map(([k, lbl]) => `
+                <button type="button" class="toggle-pill ${activityFilter === k ? 'active' : ''}" data-act-filter="${k}">${esc(lbl)}</button>
+              `).join('')}
+            </div>
+            ${visitList.length ? `
+              <section class="card">
+                <h3 class="serif" style="margin-bottom:4px;">實地走訪紀錄（${visitList.length} 張）</h3>
+                <div class="gallery-grid">
+                  ${visitList.map((it, idx) => renderPhotoCard(it, '12_activity', idx, { matte: true })).join('')}
+                </div>
+              </section>
+            ` : ''}
+            ${makingList.length ? `
+              <section class="card">
+                <h3 class="serif" style="margin-bottom:4px;">網頁製作與上網紀錄（${makingList.length} 張）</h3>
+                <div class="gallery-grid">
+                  ${makingList.map((it, idx) => renderPhotoCard(it, '12_activity', offsetMaking + idx, { matte: true })).join('')}
+                </div>
+              </section>
+            ` : ''}
+          `;
+        }
+
+        return `
+          ${renderPageHeader('12 · TEAM & ACTIVITY ARCHIVE', '12 製作團隊與活動紀錄照片', activeTab[2])}
+          <div class="sub-tabs">
+            ${tabs.map(([k, lbl]) => `<button type="button" class="sub-tab ${k === activeTab[0] ? 'active' : ''}" data-nav="12-${k}">${esc(lbl)}</button>`).join('')}
+          </div>
+          ${body}
+        `;
+      }
+
+      function renderNarrative() {
+        GALLERIES['nar_top'] = [{ thumb: 'top.jpg', full: 'top.jpg', caption: 'top.jpg' }];
+        GALLERIES['nar_inline'] = [
+          { thumb: '01life/01life-06-2.jpg', full: '01life/01life-06-2.jpg', caption: '01life/01life-06-2.jpg' },
+          { thumb: '06/06-05-2.jpg', full: '06/06-05-2.jpg', caption: '06/06-05-2.jpg' },
+          { thumb: '10-2/DSCF0049-2.JPG', full: '10-2/DSCF0049-2.JPG', caption: '10-2/DSCF0049-2.JPG' },
+          { thumb: 'DSCF0009-2.JPG', full: 'DSCF0009-2.JPG', caption: 'DSCF0009-2.JPG' },
+          { thumb: '0001-2.jpg', full: '0001-2.jpg', caption: '0001-2.jpg' },
+          { thumb: '39.jpg', full: '39.jpg', caption: '39.jpg' }
+        ];
+        GALLERIES['nar_cards'] = [
+          { thumb: '07/1_tm.jpg', full: '07/1.jpg', caption: '陳筠宜' },
+          { thumb: '07/2_tm.jpg', full: '07/2.jpg', caption: '沈聖斐' },
+          { thumb: '07/4_tm.jpg', full: '07/4.jpg', caption: '陳奕豐' },
+          { thumb: '07/11_tm.jpg', full: '07/11.jpg', caption: '陳奕名' }
+        ];
+        GALLERIES['nar_visit'] = [
+          { thumb: '10-1/10-01_tm1.JPG', full: '10-1/10-01.JPG', caption: '孫鳳堂' },
+          { thumb: '10-1/10-08_tm1.JPG', full: '10-1/10-08.JPG', caption: '新莊國小' },
+          { thumb: '10-1/10-16_tm.JPG', full: '10-1/10-16.JPG', caption: '慈佑宮' },
+          { thumb: '10-1/10-23_tm.JPG', full: '10-1/10-23.JPG', caption: '鹹光餅' }
+        ];
+
+        return `
+          ${renderPageHeader('NARRATIVE.HTM · CYBERFAIR 2004', '網界博覽會簡報檔', 'narrative.htm')}
+          <div style="margin-bottom:20px; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); cursor:zoom-in;" data-lb-group="nar_top" data-lb-idx="0">
+            <img src="${asset('top.jpg')}" alt="平凡的偉人-周榮富" loading="lazy" />
+          </div>
+          <div class="card article-body">
+            <h3>§ 專題研究計劃網站的相關資訊</h3>
+            <p>1. 網界博覽會作品名稱：平凡的偉人~周榮富先生（原網界博覽會已下架）</p>
+            <p>2. 連結至學校的首頁：<a href="https://www.lfes.ntpc.edu.tw" target="_blank" rel="noopener noreferrer">https://www.lfes.ntpc.edu.tw</a></p>
+            <p>3. 專題研究計劃完成日期：12月12日</p>
+            <p>4. 學校：新莊市榮富國小　縣市：台北縣</p>
+            <p>5. 指導老師：蔡慶耀 陳忠建 歐展嘉</p>
+            <p>6. 多少學生參與這個專題研究計劃：歐懿慧、陳世宏、劉松洵、沈信弘、余奕霈 5位學生</p>
+            <p>7. 他們的年紀是：11~12歲</p>
+            <p>8. 專題研究計劃聯絡E-mail信箱：t369@mail.lfes.tpc.edu.tw</p>
+
+            <h3>§ 專題研究計劃總覽</h3>
+            <p><strong>1. 我們參加的網界博覽會類別：</strong>地方人物領袖</p>
+            <p><strong>2. 我們的社區說明：</strong></p>
+            <p>新莊，一個在明朝時候就有文字記載的地方。這兒是土地肥沃，面積遼闊的平原－－「武嶗灣平原」（新莊平原）。平原上住著平埔族的武嶗灣社住民，他們在這兒過著漁獵和簡單耕作的生活。</p>
+            <p>清朝康熙時期漢人陸續到新莊開墾，一時之間，人口增加不少。當時，由於新莊是大嵙崁溪（今大漢溪）旁的良港，所以雍正年間從大陸來的船隻，紛紛停靠在這裡，因此人潮聚集快速，往來頻繁，新莊很快就成為台灣北部的商業重心。乾隆時期，新莊原名為「興直堡」。「新莊」是指新形成的村莊。到了乾隆十五年（西元一七五Ｏ年）八里坌巡檢司移駐新莊，新莊便一躍成為北台灣的行政和商業中心。</p>
+            <p>在清乾隆、嘉慶年間，新莊便成為北台灣最大的都市和政治、文教、經濟中心；也是當時淡水河流域及台北盆地最大的港埠都市。由於新莊平原擁有廣闊肥沃的稻米生產區，再加上水路的暢通便利，促使新莊成為「千帆林立」、「市肆聚千」的大都市，時諺有「一府、二鹿、三新莊」之譽。</p>
+            <p>直到嘉慶年間大嵙崁溪河床淤積，新莊的地位才被艋舺所取代，逐漸沒落。</p>
+            <p>日本殖民統治時期，大正九年（民國九年；西元一九二Ｏ年）將新莊隸屬於台北州新莊郡，稱為新莊街。光復後民國三十五年，隸屬於台北縣新莊區，稱為新莊鎮。民國六十九年，改為縣轄市，稱新莊市。改制後的新莊市，以縣轄市有限的資源，從事許多大型建設，逐漸跳脫了早期工業城市的刻板印象，躍升為一個工商繁榮、文化鼎盛、具高生活品質與社區意識的新興都會。如今在擁有工商社會便利的同時，我們更應珍惜先人篳路藍縷，開疆闢土所留下的文化資產。（註：以上資料摘自新莊港.講新莊和新莊市公所全球資訊網）</p>
+            <p><strong>3. 專題研究計劃概要：</strong></p>
+            <p>（1）本校（榮富國小）原名為中信國小，因周榮富先生捐款五千萬幫助興學，獲得當時的縣長林豐正先生的接見，並改名為「榮富國小」。可惜周榮富爺爺於91年10月離開了大家，校長、主任們特別在兒童朝會時，介紹周榮富先生的生平事蹟和奮鬥過程，讓在場的師生相當感動。雖然周爺爺已不在人世，但他的精神永遠活在大家的心中。</p>
+            <p>（2）周榮富先生的一生具有教化人心的意義，於是在陳老師、蔡老師、歐老師和參賽同學的努力下，共同完成了這個富有教育意義和溫馨的網頁，並將它傳至世界的每個角落與大家分享。</p>
+            <p><strong>4. 我們的網際網路環境：</strong>學校使用的的網路系統是採用教育局學術網路（ADSL）專線連上Internet，學校的電腦硬體設備相當充足，除了有三間電腦教室外，各處室和每間教室都有電腦，而且每台電腦都能上網查詢資料相當方便，在家中則使用中華電信的寬頻或窄頻系統上網。</p>
+            <p><strong>5. 我們克服的難題：</strong></p>
+            <p>（1）成員的時間配合問題：我們是六年級的學生，大部分的同學在放學後還要去安親班、課輔班、才藝班等，所以聚在一起研究討論的時間相當少，只能利用午休時間，因此我們大都利用E-mail與老師同學聯繫。</p>
+            <p>（2）人物訪談的問題：周榮富先生的親人都住在國外，要利用他們返國的時間才能進行訪談，訪談的地點常在台北市區，為了安全的考量大多由陳老師和蔡老師前往訪談，再將資料與內容與我們分享，地點如果是在新莊，則是全員到齊，這我們的折衷辦法。</p>
+            <p>（3）網頁製作的問題：不管是用frontpage或namo製作比較熟悉的同學是松洵和懿慧，其他的同學還是在邊作邊學階段，所以必須利用中午的時候到電腦教室1練習，若有任何問題就近請教陳老師和歐老師。</p>
+            <p><strong>6. 心得感言：</strong>周爺爺的一生可說是一本充滿傳奇的活教科書，我們要學習周爺爺的行事準則：（1）人要飲水思源，回饋鄉里。（2）人要勤儉，認真打拼，才會致富。（3）吃得苦中苦，方能成為人上人。（4）為人處世，當孝順父母，尊師重道。周爺爺的家人拿了很多有關周爺爺的剪報和簡介給我們閱讀，心中有太多太多的感動，大家受到周爺爺樸實而偉大的精神所感召，同學不分你我完成這個網頁，希望能把這份情傳下去。</p>
+            <div class="gallery-grid">${GALLERIES['nar_inline'].map((it, i) => renderPhotoCard(it, 'nar_inline', i)).join('')}</div>
+            <h4 class="serif" style="margin-top:20px;">小朋友對周爺爺的感謝卡</h4>
+            <div class="gallery-grid">${GALLERIES['nar_cards'].map((it, i) => renderPhotoCard(it, 'nar_cards', i)).join('')}</div>
+
+            <h3>§ .專題研究計劃要素</h3>
+            <p><strong>1. 如何有助於學校教學課程需求：</strong>結合學校九年一貫新課程。九年一貫的課程以生活經驗為重心、學生為主題，這次大會舉辦的活動，符合九年一貫時大基本能力中的尊重關懷與團隊合作，獨立思考與解決問題，運用科技等資訊能力。</p>
+            <p><strong>2. 使用的資訊科技：</strong></p>
+            <table class="archive-table">
+              <tr><th colspan="2">電腦軟體方面</th></tr>
+              <tr><td>PhotoImact 8.0</td><td>影像處理</td></tr>
+              <tr><td>Namo4.0</td><td>製作編修網頁</td></tr>
+              <tr><td>Word 2000</td><td>文書處理</td></tr>
+              <tr><td>Internet Explorer 5.0</td><td>搜尋相關資訊</td></tr>
+              <tr><td>線上郵局</td><td>組員彼此連繫</td></tr>
+              <tr><td>LeapFTP</td><td>資料上傳</td></tr>
+              <tr><td>網頁設計大師</td><td>編輯首頁</td></tr>
+              <tr><th colspan="2">硬體方面</th></tr>
+              <tr><td>掃描器</td><td>作品影像化</td></tr>
+              <tr><td>數位照相機</td><td>記錄畫面</td></tr>
+              <tr><td>錄音筆</td><td>記錄訪談內容</td></tr>
+              <tr><td>印表機</td><td>編印相關資料</td></tr>
+            </table>
+            <p><strong>3. 大使或發言人角色：</strong>當大家決定主題「平凡的偉人~周榮富先生」時，每個人都非常高興，因為我們學校就是為了感念周爺爺的善舉，才改名為榮富國小，雖然周爺爺已經過世了，但是他的偉大精神一直在我們的心中，我們希望透過網路傳播的方式，讓周爺爺的感人故事傳到每個角落去。</p>
+            <p><strong>4. 對地方產生的影響和衝擊：</strong>周爺爺在新莊地區的善行是大家都知道的，經由這次的活動讓每個人更清楚了解，周爺爺造福鄉里的無私精神，為新莊地區的居民樹立良好的模範，他的奮鬥過程和善舉，是學生們學習的對象，也提升新莊地區的人文素養。</p>
+            <p><strong>5. 地方其他成員如何協助：</strong>陳老師連繫訪談、蔡老師指導網界博覽會事宜，三位指導老師輪流指導網頁製作與影像處理，歷任校長（謝蕙茹校長、陳鸞嬌校長和張瑞寶校長）各寫一篇文章來鼓勵我們。</p>
+            <p><strong>6. 尊重智慧財產與引用說明：</strong>（1）財團法人周榮富獎學金文教基金會會訊（2）詠懷周大德榮富老居士一書（3）新莊港.講新莊一書（４）新莊市公所全球資訊網</p>
+            <p><strong>7. 發現、教訓、驚奇：</strong><br>◎發現：施比受更有福，有捨才會捨得。周爺爺造福學子的同時，也為自己增添福報，是好心有好報最佳例證。<br>◎教訓：同學們分工合作不分彼此，合力完成這個有意義的網頁，讓我們學到團結就是力量的道理。<br>◎驚奇：現在的確是個資訊爆炸的時代，網路的功能縮短了人與人之間的距離，即使身在國外仍然可以看到我們做的網頁，真是讓大家又興奮又驚訝。</p>
+            <h4 class="serif" style="margin-top:20px;">實地走訪周爺爺成長的環境</h4>
+            <div class="gallery-grid">${GALLERIES['nar_visit'].map((it, i) => renderPhotoCard(it, 'nar_visit', i)).join('')}</div>
+
+            <h3>§ 專題研究計劃貢獻度說明</h3>
+            <table class="archive-table">
+              <tr><th>參與人員</th><th>工作事項</th><th>百分比</th></tr>
+              <tr><td>學生</td><td>1.採訪受訪對象或相關人士 2.訪談內容紀錄 3.編輯書面資料 4.擬定訪問大綱 5.填寫進度報告 6.收集資料</td><td>50%</td></tr>
+              <tr><td>指導教師</td><td>1.召開工作小組會議 2.專題研究資料歸納分析 3.專題網頁指導與檢視 4.擬定專題名稱與計畫 5.電腦技術輔導 6.聯繫受訪對象</td><td>30%</td></tr>
+              <tr><td>周榮富先生的家人</td><td>提供資料</td><td>10%</td></tr>
+              <tr><td>謝惠茹校長、陳鸞嬌校長、張瑞寶校長、陳百川校長</td><td>1.心得分享 2.勵志文章</td><td>10%</td></tr>
+            </table>
+            <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:0.9rem;">
+              <a href="#home" data-nav="home">◎ 回到首頁</a>
+              <a href="${origUrl('index.htm')}" target="_blank" rel="noopener noreferrer">◎ 進入「平凡的偉人」2004 原版網站 ↗</a>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ===================================================================
+         全站即時搜尋
+         =================================================================== */
+      function buildSearchIndex() {
+        const docs = [
+          { route: 'home', title: '首頁總覽', text: '平凡的偉人 周榮富 永遠領航者 懷抱感恩心 周遊天地間 榮辱兩相忘 富藏愛物心 老惦新莊事 先賢精神藏 生生永不息 瀏覽器800*600' },
+          { route: '01-bady', title: '01-1 求學過程', text: '天公仔子 賣油條 徐耀棠 海仙頭 公館口 遮陽帽 正月初九 五狀元命格' },
+          { route: '01-teach', title: '01-2 求職過程', text: '腳踏車經理 臺北商工銀行 第一銀行 成淵中學 模範經理 后里' },
+          { route: '01-fcb', title: '01-2 第一銀行歷史', text: '台灣貯蓄銀行 台灣商工銀行 嘉義銀行 新高銀行 昭和金融大恐慌 FCB 銀行家' },
+          { route: '01-marry', title: '01-3 婚姻家庭', text: '周陳氏 媒人 17.5元 200元 婚禮 賢伉儷' },
+          { route: '01-photo', title: '01-4 日據時期照片', text: PHOTOS_01_4.map(x => x.caption).join(' ') },
+          { route: '02', title: '02 大事年表', text: YEARS_DATA.map(r => r.join(' ')).join(' ') },
+          { route: '03-edu', title: '03-1 教育觀', text: '大女兒 日本教育 一絲不茍 懈殆 給子女千金 洛杉機 義診 醫學士' },
+          { route: '03-life', title: '03-2 人生觀', text: '取之於社會用之於社會 雪公師父 30萬元 富不過三代 徐耀棠 陽明山' },
+          { route: '03-god', title: '03-3 宗教觀', text: '佛教 雪公老師 念珠 放生 十月二十六日 嬰兒般的笑容' },
+          { route: '03-money', title: '03-4 理財觀', text: '賣油條 茶葉 不動產 股票 現金 三分之一 分散風險' },
+          { route: '04-fund', title: '04-1 基金會章程', text: '周榮富獎助學金文教基金會 二千五百萬元 周智信 洪燦楠 黃林玲玲 陳鸞嬌' },
+          { route: '04-lfes', title: '04-2 榮富國小', text: PHOTOS_04_2.map(x => x.caption).join(' ') },
+          { route: '04-scps', title: '04-3 新莊國小孫鳳堂', text: '周陳孫鳳 司令台 ' + PHOTOS_04_3.map(x => x.caption).join(' ') },
+          { route: '04-hcjh', title: '04-4 新莊國中金水堂', text: '周金水 金水堂 ' + PHOTOS_04_4.map(x => x.caption).join(' ') },
+          { route: '04-hfu', title: '04-5 華梵大學', text: '捐一千五百萬 石碇鄉 華梵大學' },
+          { route: '05', title: '05 周爺爺的叮嚀', text: '感恩不忘本 飲水思源 勤儉認真打拼 吃得苦中苦 孝順父母 尊師重道 徐老師 六月十七日' },
+          { route: '06', title: '06 生活照片 (24張)', text: PHOTOS_06.map(x => x.caption).join(' ') },
+          { route: '07-speech', title: '07 致周爺爺感恩辭', text: '黃柏瑋 謝玟伶 伍仟萬元 林豐正 永久義工 金字招牌' },
+          { route: '07-cards', title: '07 小朋友感謝卡 (12張)', text: THANKS_CARDS.map(x => x.text + ' ' + x.sign).join(' ') },
+          { route: '08', title: '08 歷任校長感恩詞', text: '謝蕙如 企業家菩薩心 響和嘉聲 陳鸞嬌 定期儲金 洛杉機 張瑞寶 菩提仁愛之家 感恩曲 陳百川 愛人勝已 黌宮巍然' },
+          { route: '09', title: '09 生活小故事與動畫', text: '雷公散 渡船 腳踏車 偷吃便當 雪公老師 95歲' },
+          { route: '10-c1', title: '10 剪報資料', text: CLIPS_GROUPS.map(g => g.items.map(i => i.caption).join(' ')).join(' ') },
+          { route: '11-s1', title: '11 舞台劇', text: '人間至情 大地至真 ' + STAGE_SCENES.map(s => s.title + ' ' + s.photos.map(p => p.caption).join(' ')).join(' ') },
+          { route: '12-team', title: '12 製作團隊', text: '蔡慶耀 陳忠建 歐展嘉 余奕霈 陳世宏 劉松洵 沈信弘 歐懿慧 周杰倫 5566 李連杰' },
+          { route: '12-activity', title: '12 活動紀錄照片 (32張)', text: ACTIVITY_PHOTOS_ALL.map(p => p.caption).join(' ') },
+          { route: 'narrative', title: '網界博覽會簡報檔', text: '武嶗灣平原 興直堡 一府二鹿三新莊 PhotoImact Namo4.0 LeapFTP t369@mail.lfes.tpc.edu.tw 慈佑宮 鹹光餅' }
+        ];
+        return docs;
+      }
+
+      const SEARCH_INDEX = buildSearchIndex();
+      function renderSearchResults(q) {
+        const kw = q.trim().toLowerCase();
+        const matches = SEARCH_INDEX.filter(d => (d.title + ' ' + d.text).toLowerCase().includes(kw));
+        return `
+          ${renderPageHeader('GLOBAL SEARCH', '搜尋：「' + q + '」', '')}
+          <p style="margin-bottom:16px; color:var(--text-muted);">找到 ${matches.length} 個相關章節：</p>
+          ${matches.length ? matches.map(m => `
+            <div class="search-result-card" data-nav="${m.route}">
+              <div class="serif" style="font-weight:700; color:var(--accent); margin-bottom:4px;">${esc(m.title)}</div>
+              <div style="font-size:0.86rem; color:var(--text-secondary);">${esc(m.text.slice(0, 140))}${m.text.length > 140 ? '…' : ''}</div>
+            </div>
+          `).join('') : '<div class="card">找不到相符的內容，請試試其他關鍵字。</div>'}
+        `;
+      }
+
+      /* ===================================================================
+         路由與導覽渲染
+         =================================================================== */
+      function renderSidebar(activeRoot) {
+        const nav = document.getElementById('sidebarNav');
+        nav.innerHTML = NAV_ITEMS.map(it => {
+          if (it.id === 'divider') return '<div class="nav-divider"></div>';
+          const isAct = it.id === activeRoot;
+          return `
+            <button type="button" class="nav-item ${isAct ? 'active' : ''}" data-nav="${it.id}">
+              <span class="nav-item-label">
+                <span class="nav-num">${esc(it.num)}</span>
+                <span>${esc(it.label)}</span>
+              </span>
+              ${it.badge ? `<span class="nav-badge">${esc(it.badge)}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function routeTo(hashStr) {
+        const raw = (hashStr || '#home').replace(/^#/, '') || 'home';
+        const [root, sub] = raw.split('-');
+        const main = document.getElementById('mainContent');
+
+        let html = '';
+        let activeRoot = root;
+        switch (root) {
+          case '01': html = render01(sub || 'overview'); break;
+          case '02': html = render02(); break;
+          case '03': html = render03(sub || 'overview'); break;
+          case '04': html = render04(sub || 'overview'); break;
+          case '05': html = render05(); break;
+          case '06': html = render06(); break;
+          case '07': html = render07(sub || 'speech'); break;
+          case '08': html = render08(); break;
+          case '09': html = render09(); break;
+          case '10': html = render10(sub || 'c1'); break;
+          case '11': html = render11(sub || 's1'); break;
+          case '12': html = render12(sub || 'team'); break;
+          case 'team': html = render12(sub || 'team'); activeRoot = '12'; break;
+          case 'activity': html = render12('activity'); activeRoot = '12'; break;
+          case 'narrative': html = renderNarrative(); break;
+          default: html = renderHome(); activeRoot = 'home';
+        }
+        main.innerHTML = html;
+        renderSidebar(['01','02','03','04','05','06','07','08','09','10','11','12','narrative'].includes(activeRoot) ? activeRoot : 'home');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        closeDrawer();
+      }
+
+      /* ===================================================================
+         Lightbox 控制
+         =================================================================== */
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbOpenOrig = document.getElementById('lbOpenOrig');
+      const lbZoomBtn = document.getElementById('lbZoomBtn');
+
+      function openLightbox(groupKey, idx) {
+        const list = GALLERIES[groupKey];
+        if (!list || !list.length) return;
+        currentLightboxList = list;
+        currentLightboxIndex = idx;
+        updateLightbox();
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function updateLightbox() {
+        const it = currentLightboxList[currentLightboxIndex];
+        const url = asset(it.full || it.thumb);
+        lbImg.classList.remove('zoomed');
+        lbZoomBtn.textContent = '放大檢視';
+        lbImg.src = url;
+        lbImg.alt = it.caption || '';
+        lbCaption.textContent = it.caption || '';
+        lbCounter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxList.length}`;
+        lbOpenOrig.href = url;
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function stepLightbox(delta) {
+        if (!currentLightboxList.length) return;
+        currentLightboxIndex = (currentLightboxIndex + delta + currentLightboxList.length) % currentLightboxList.length;
+        updateLightbox();
+      }
+
+      document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrevBtn').addEventListener('click', () => stepLightbox(-1));
+      document.getElementById('lbNextBtn').addEventListener('click', () => stepLightbox(1));
+      lbZoomBtn.addEventListener('click', () => {
+        const z = lbImg.classList.toggle('zoomed');
+        lbZoomBtn.textContent = z ? '縮小還原' : '放大檢視';
+      });
+      lbImg.addEventListener('click', () => lbZoomBtn.click());
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb || e.target.classList.contains('lb-stage')) closeLightbox();
+      });
+
+      // 燈箱鍵盤操作（Esc 關閉、左右鍵切換圖片）
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      // 全站即時搜尋
+      const searchInput = document.getElementById('globalSearchInput');
+      let searchTimer = null;
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          clearTimeout(searchTimer);
+          const q = e.target.value;
+          searchTimer = setTimeout(() => {
+            const main = document.getElementById('mainContent');
+            if (!q.trim()) {
+              routeTo(location.hash || '#home');
+              return;
+            }
+            main.innerHTML = renderSearchResults(q);
+            renderSidebar('');
+          }, 120);
+        });
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            clearTimeout(searchTimer);
+            const q = e.target.value;
+            if (q.trim()) {
+              document.getElementById('mainContent').innerHTML = renderSearchResults(q);
+              renderSidebar('');
+              closeDrawer();
+            }
+          }
+        });
+      }
+
+      // 左上角校徽與標題點擊返回首頁
+      const brandHomeBtn = document.getElementById('brandHomeBtn');
+      if (brandHomeBtn) {
+        const goHome = () => {
+          if (searchInput) searchInput.value = '';
+          if (location.hash === '#home') routeTo('#home');
+          else location.hash = '#home';
+        };
+        brandHomeBtn.addEventListener('click', goHome);
+        brandHomeBtn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            goHome();
+          }
+        });
+      }
+
+      // 全站事件委派（活動照片篩選、燈箱觸發、章節導覽）
+      document.addEventListener('click', (e) => {
+        const actBtn = e.target.closest('[data-act-filter]');
+        if (actBtn) {
+          activityFilter = actBtn.dataset.actFilter || 'all';
+          document.getElementById('mainContent').innerHTML = render12('activity');
+          return;
+        }
+        const lbTrigger = e.target.closest('[data-lb-group]');
+        if (lbTrigger) {
+          openLightbox(lbTrigger.dataset.lbGroup, Number(lbTrigger.dataset.lbIdx || '0'));
+          return;
+        }
+        const navTrigger = e.target.closest('[data-nav]');
+        if (navTrigger) {
+          const target = navTrigger.dataset.nav;
+          if (!target) return;
+          if (navTrigger.tagName === 'A') e.preventDefault();
+          if (searchInput) searchInput.value = '';
+          const nextHash = '#' + target;
+          if (location.hash === nextHash) routeTo(nextHash);
+          else location.hash = nextHash;
+        }
+      });
+
+      // 支援非 <button> 元素透過鍵盤開啟燈箱（首頁主視覺與感謝卡縮圖）
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const target = e.target;
+        if (target && target.matches && target.matches('[data-lb-group]') && target.tagName !== 'BUTTON') {
+          e.preventDefault();
+          openLightbox(target.dataset.lbGroup, Number(target.dataset.lbIdx || '0'));
+        }
+      });
+
+      // 字體縮放
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.documentElement.setAttribute('data-font', btn.dataset.font);
+          document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // 手機抽屜
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('drawerBackdrop');
+      function closeDrawer() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+      }
+      document.getElementById('openDrawerBtn').addEventListener('click', () => {
+        sidebar.classList.add('open');
+        backdrop.classList.add('open');
+      });
+      backdrop.addEventListener('click', closeDrawer);
+
+      window.addEventListener('hashchange', () => routeTo(location.hash));
+      routeTo(location.hash || '#home');
+    })();
+  </script>
+</body>
+</html>
