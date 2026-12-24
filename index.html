@@ -522,73 +522,232 @@
       line-height: 1.7;
     }
 
-    /* 首頁 Hero */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      align-items: center;
+    /* 首頁 Hero（方案三：標題與藏頭詩疊合於 main.jpg 左側留白處，窄版自動上下銜接） */
+    .hero-poster-wrap {
+      container-type: inline-size;
+      container-name: heroPoster;
       margin-bottom: 36px;
     }
 
-    .hero-title {
+    .hero-poster {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid #DFD4B8;
+      background: #FCF9DC;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-poster-media {
+      position: relative;
+      width: 100%;
+    }
+
+    .hero-poster-bg {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: opacity var(--transition);
+    }
+
+    /* 僅在左側文字區加上極柔和的淡奶油色漸層襯底，保留最左側紫色直條與右側人物清晰度 */
+    .hero-poster-scrim {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 5%;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        rgba(252, 249, 220, 0.25) 0%,
+        rgba(252, 249, 220, 0.72) 16%,
+        rgba(252, 249, 220, 0.68) 72%,
+        rgba(252, 249, 220, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-poster-zoom {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-poster-zoom:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
+      border-radius: var(--radius-md);
+    }
+
+    .hero-poster-zoom-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(44, 38, 35, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      transition: background var(--transition);
+    }
+
+    .hero-poster-zoom:hover .hero-poster-zoom-pill {
+      background: rgba(44, 38, 35, 0.84);
+    }
+
+    /* 圖片遺失時的備援提示（避免覆蓋文字導致標題與藏頭詩消失） */
+    .hero-poster-fallback {
+      display: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 48%;
+      right: 4%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      z-index: 1;
+    }
+
+    .hero-poster.is-img-missing .hero-poster-bg { opacity: 0; }
+    .hero-poster.is-img-missing .hero-poster-media { min-height: 360px; }
+    .hero-poster.is-img-missing .hero-poster-fallback { display: flex; }
+
+    /* 左側空白區（避開 x=3.2%~4.8% 紫色直條，並止於 x=46% 郵票邊框照片前） */
+    .hero-poster-overlay {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 5.5%;
+      width: 40.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 8px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-poster-copy {
+      pointer-events: auto;
+      text-align: left;
+      max-width: 100%;
+    }
+
+    .hero-poster-title {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(22px, 4.1cqi, 38px);
       font-weight: 900;
       color: var(--text-primary);
-      line-height: 1.2;
-      margin-bottom: 12px;
+      line-height: 1.18;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 0 rgba(255, 255, 245, 0.8);
     }
 
-    .hero-meta-line {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
+    .hero-poster-sub {
+      display: block;
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
     }
 
-    .acrostic-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      box-shadow: var(--shadow-sm);
+    .hero-poster-rule {
+      width: 44px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: clamp(10px, 1.8cqi, 18px) 0;
     }
 
     .acrostic-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 20px;
+      grid-template-columns: 1fr;
+      gap: clamp(5px, 1.05cqi, 10px);
       font-family: var(--font-serif);
-      font-size: 1.18rem;
+      font-size: clamp(14px, 2.25cqi, 21px);
+      font-weight: 600;
       letter-spacing: 0.08em;
+      line-height: 1.3;
+      color: var(--text-primary);
+      text-shadow: 0 1px 0 rgba(255, 255, 245, 0.75);
+    }
+
+    .acrostic-line {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
     }
 
     .acrostic-line strong {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      margin-right: 8px;
+      width: 1.55em;
+      height: 1.55em;
+      margin-right: 0.42em;
       border-radius: 4px;
-      background: var(--accent-soft);
+      background: rgba(138, 28, 20, 0.11);
+      border: 1px solid rgba(138, 28, 20, 0.24);
       color: var(--accent);
       font-weight: 900;
+      flex-shrink: 0;
     }
 
-    .hero-photo-frame {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      box-shadow: var(--shadow-md);
-      cursor: zoom-in;
-    }
-
-    .hero-photo-frame img {
-      display: block;
-      width: 100%;
-      object-fit: cover;
+    /* 主視覺區窄於 640px 時（手機直向與窄版平板），自動切換為同一張卡片「上圖、下詩」 */
+    @container heroPoster (max-width: 640px) {
+      .hero-poster-scrim { display: none; }
+      .hero-poster-overlay {
+        position: static;
+        width: 100%;
+        padding: 20px 20px 26px;
+        background: linear-gradient(180deg, rgba(252, 249, 220, 0.94), #FCF9DC);
+        border-top: 1px solid rgba(217, 160, 91, 0.36);
+        pointer-events: auto;
+      }
+      .hero-poster-copy {
+        width: 100%;
+        max-width: 320px;
+      }
+      .hero-poster-title {
+        font-size: 1.65rem;
+        text-align: center;
+      }
+      .hero-poster-rule {
+        margin: 12px auto 16px;
+      }
+      .acrostic-grid {
+        width: fit-content;
+        margin: 0 auto;
+        font-size: 1.12rem;
+        gap: 8px;
+      }
+      .hero-poster-zoom-pill {
+        right: 10px;
+        bottom: 10px;
+        font-size: 0.72rem;
+        padding: 4px 10px;
+      }
+      .hero-poster.is-img-missing .hero-poster-media { min-height: 150px; }
+      .hero-poster.is-img-missing .hero-poster-fallback {
+        left: 0;
+        right: 0;
+      }
     }
 
     .quick-grid {
@@ -1199,11 +1358,6 @@
     }
 
     /* RWD */
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .acrostic-grid { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 820px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
@@ -1408,7 +1562,7 @@
 
       const PHOTOS_04_2 = [
         ['01', '周榮富玉照'], ['02', '榮富國小動土典禮'], ['03', '榮富國小動土典禮'], ['04', '榮富國小動土典禮'],
-        ['05', '榮富國小動土典禮'], ['06', '周榮富周智信話家長'], ['07', '周榮富遠眺'], ['08', '榮富國小正門'],
+        ['05', '榮富國小動土典禮'], ['06', '周榮富周智信話家常'], ['07', '周榮富遠眺'], ['08', '榮富國小正門'],
         ['09', '榮富國小遠眺'], ['10', '榮富國小運動場'], ['11', '榮富國小遊戲場'], ['12', '榮富國小迎曦樓'],
         ['13', '榮富國小游泳池'], ['14', '榮富國小游泳池'], ['15', '榮富國小運動場'], ['16', '榮富國小文薈樓'],
         ['17', '榮富國小雅音樓'], ['18', '榮富國小文薈樓'], ['19', '中庭花園'], ['20', '榮富國小科學樓'],
@@ -1456,7 +1610,7 @@
         { thumb: '06/06-17_tm.jpg', full: '06/06-17.jpg', caption: '獎學金得獎學生' },
         { thumb: '06/06-18_tm.jpg', full: '06/06-18.jpg', caption: '周榮富先生興建六吉樓啟蒙孩子國學知識' },
         { thumb: '06/06-19_tm.jpg', full: '06/06-19.jpg', caption: '周榮富獎學金頒 獎當天的盛況' },
-        { thumb: '06/41_tm.jpg', full: '06/41.jpg', caption: '周榮富先生結婚 二十週年紀念趙' },
+        { thumb: '06/41_tm.jpg', full: '06/41.jpg', caption: '周榮富先生結婚二十週年紀念照' },
         { thumb: '06/06-22_tm.jpg', full: '06/06-22.jpg', caption: '周榮富先生與 周智信先生合影' },
         { thumb: '06/06-15_tm.jpg', full: '06/06-15.jpg', caption: '周榮富先生挑菜照片' },
         { thumb: '06/06-23_tm.jpg', full: '06/06-23.jpg', caption: '周榮富先生(左二) 前往澎湖賑災' },
@@ -1493,21 +1647,21 @@
         {
           id: 'c2', label: '有關榮富國小事跡 (28)', orig: '10new-1-2.htm',
           items: [
-            ['01', '周榮富先生捐助三百萬件新莊國中禮堂'],
+            ['01', '周榮富先生捐助三百萬建新莊國中禮堂'],
             ['08', '周老先生捐款興學 心中最富有'],
             ['09', '周榮富先生捐五千萬中信國小校舍有著落'],
             ['11', '現代武訓捐五千萬給中信國小'],
             ['12', '新莊財神爺周榮富散財助人'],
             ['16', '曾是新莊人 情難忘願捐五千萬建校舍'],
-            ['17', '周榮富先生捐建司令台(新莊國小)文化中 心(大眾廟)'],
+            ['17', '周榮富先生捐建司令台(新莊國小)文化中心(大眾廟)'],
             ['19', '周榮富先生捐五千萬建校舍另贈新莊國小大眾廟'],
-            ['20', '周榮富先生款六千萬做地方公益'],
+            ['20', '周榮富先生捐款六千萬做地方公益'],
             ['21', '數人不易百年事贈金興學五千萬'],
             ['24', '林豐正縣長代表接受周榮富五千萬支票'],
             ['25', '新莊國小校友周榮富 飲水思源'],
             ['26', '周榮富回饋社會'],
             ['27', '周榮富五千萬大手筆'],
-            ['28', '周金新莊建校國小取名榮富'],
+            ['28', '周全新莊建校國小取名榮富'],
             ['29', '無陶朱之富 有武訓之心'],
             ['30', '榮耀歸鄉梓富有回饋社會'],
             ['31', '林豐正縣長接見周榮富'],
@@ -1572,7 +1726,7 @@
           ].map(([n, c]) => ({ thumb: `11/02/${n}_tm.jpg`, full: `11/02/${n}.jpg`, caption: c }))
         },
         {
-          id: 's3', title: '結婚了', heading: '結緍了', orig: '11show-3.htm',
+          id: 's3', title: '結婚了', heading: '結婚了', orig: '11show-3.htm',
           videos: [
             { label: '<結婚>', src: 'asf/11show-4.mp4', orig: '11-4.htm' }
           ],
@@ -1618,7 +1772,7 @@
       /* 10-1/10-1.htm 活動紀錄照片（共 32 張：實地走訪 23 張 + 網頁製作與上網 9 張） */
       const ACTIVITY_PHOTOS_VISIT = [
         { thumb: '10-1/10-01_tm.JPG', full: '10-1/10-01.JPG', fallbacks: ['10-1/10-01_tm1.JPG'], caption: '蔡老師與學生在孫鳳堂前合影', cat: 'visit', portrait: false },
-        { thumb: '10-1/10-02_tm.JPG', full: '10-1/10-02.JPG', fallbacks: ['10-1/10-02_tm1.JPG'], caption: '陳老師與學生在孫鳳堂合影', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-02_tm.JPG', full: '10-1/10-02.JPG', fallbacks: ['10-1/10-02_tm1.JPG'], caption: '陳老師與學生在孫鳳堂前合影', cat: 'visit', portrait: false },
         { thumb: '10-1/10-03_tm.JPG', full: '10-1/10-03.JPG', fallbacks: ['10-1/10-03_tm1.JPG'], caption: '孫鳳堂內實景', cat: 'visit', portrait: false },
         { thumb: '10-1/10-04_tm.JPG', full: '10-1/10-04.JPG', fallbacks: ['10-1/10-04_tm1.JPG'], caption: '孫鳳堂內感謝校友周榮富先生的碑文', cat: 'visit', portrait: true },
         { thumb: '10-1/10-05_tm.JPG', full: '10-1/10-05.JPG', fallbacks: ['10-1/10-05_tm1.JPG'], caption: '新莊國小司令台', cat: 'visit', portrait: false },
@@ -1631,8 +1785,8 @@
         { thumb: '10-1/10-12_tm.JPG', full: '10-1/10-12.JPG', fallbacks: ['10-1/10-12_tm1.JPG'], caption: '新莊國中金水堂的實景', cat: 'visit', portrait: false },
         { thumb: '10-1/10-13_tm.JPG', full: '10-1/10-13.JPG', fallbacks: [], caption: '老街照片', cat: 'visit', portrait: false },
         { thumb: '10-1/10-14_tm.JPG', full: '10-1/10-14.JPG', fallbacks: [], caption: '老街照片', cat: 'visit', portrait: false },
-        { thumb: '10-1/10-15_tm.JPG', full: '10-1/10-15.JPG', fallbacks: [], caption: '老街慈佑宮', cat: 'visit', portrait: false },
-        { thumb: '10-1/10-16_tm.JPG', full: '10-1/10-16.JPG', fallbacks: [], caption: '老街慈佑宮', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-15_tm.JPG', full: '10-1/10-15.JPG', fallbacks: [], caption: '老街慈祐宮', cat: 'visit', portrait: false },
+        { thumb: '10-1/10-16_tm.JPG', full: '10-1/10-16.JPG', fallbacks: [], caption: '老街慈祐宮', cat: 'visit', portrait: false },
         { thumb: '10-1/10-17_tm.JPG', full: '10-1/10-17.JPG', fallbacks: [], caption: '廣福宮', cat: 'visit', portrait: false },
         { thumb: '10-1/10-18_tm.JPG', full: '10-1/10-18.JPG', fallbacks: [], caption: '土地公廟前', cat: 'visit', portrait: true },
         { thumb: '10-1/10-19_tm.JPG', full: '10-1/10-19.JPG', fallbacks: [], caption: '土地公廟前', cat: 'visit', portrait: true },
@@ -1740,31 +1894,44 @@
             <div class="page-kicker" style="margin-bottom:0;">MAIN.HTM · 2004 數位典藏重製</div>
             <a class="orig-link-btn" href="${origUrl('main.htm')}" target="_blank" rel="noopener noreferrer">檢視 2004 原版 (main.htm) ↗</a>
           </header>
-          <div class="hero-grid">
-            <div>
-              <h1 class="hero-title">平凡的偉人--周榮富</h1>
-              <div class="hero-meta-line">
-                榮富國小網址：<a href="https://www.lfes.ntpc.edu.tw" target="_blank" rel="noopener noreferrer">https://www.lfes.ntpc.edu.tw</a>
-                ｜ <a href="#narrative">簡報檔narrative.htm</a>
-                ｜ 原站備註：瀏覽器800*600
+          <div class="hero-poster-wrap">
+            <div class="hero-poster">
+              <div class="hero-poster-media">
+                <img
+                  class="hero-poster-bg"
+                  src="${asset('main.jpg')}"
+                  alt="平凡的偉人--周榮富"
+                  loading="eager"
+                  onerror="this.closest('.hero-poster').classList.add('is-img-missing');"
+                />
+                <div class="hero-poster-fallback" aria-hidden="true">暫無法顯示主視覺圖片（${esc(asset('main.jpg'))}）</div>
+                <div class="hero-poster-scrim" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  class="hero-poster-zoom"
+                  data-lb-group="home_hero"
+                  data-lb-idx="0"
+                  aria-label="放大檢視首頁主視覺照片"
+                >
+                  <span class="hero-poster-zoom-pill">放大檢視 ↗</span>
+                </button>
               </div>
-              <div class="acrostic-box">
-                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px; letter-spacing:0.1em;">原站首頁藏頭詩（永遠領航者・懷抱感恩心・周榮富老先生）</div>
-                <div class="acrostic-grid">
-                  <div class="acrostic-line"><strong>永</strong>遠領航者</div>
-                  <div class="acrostic-line"><strong>懷</strong>抱感恩心</div>
-                  <div class="acrostic-line"><strong>周</strong>遊天地間</div>
-                  <div class="acrostic-line"><strong>榮</strong>辱兩相忘</div>
-                  <div class="acrostic-line"><strong>富</strong>藏愛物心</div>
-                  <div class="acrostic-line"><strong>老</strong>惦新莊事</div>
-                  <div class="acrostic-line"><strong>先</strong>賢精神藏</div>
-                  <div class="acrostic-line"><strong>生</strong>生永不息</div>
+              <div class="hero-poster-overlay">
+                <div class="hero-poster-copy">
+                  <h1 class="hero-poster-title">平凡的偉人<span class="hero-poster-sub">--周榮富</span></h1>
+                  <div class="hero-poster-rule" aria-hidden="true"></div>
+                  <div class="acrostic-grid">
+                    <div class="acrostic-line"><strong>永</strong>遠領航者</div>
+                    <div class="acrostic-line"><strong>懷</strong>抱感恩心</div>
+                    <div class="acrostic-line"><strong>周</strong>遊天地間</div>
+                    <div class="acrostic-line"><strong>榮</strong>辱兩相忘</div>
+                    <div class="acrostic-line"><strong>富</strong>藏愛物心</div>
+                    <div class="acrostic-line"><strong>老</strong>惦新莊事</div>
+                    <div class="acrostic-line"><strong>先</strong>賢精神藏</div>
+                    <div class="acrostic-line"><strong>生</strong>生永不息</div>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="hero-photo-frame" data-lb-group="home_hero" data-lb-idx="0" role="button" tabindex="0" aria-label="放大檢視首頁照片">
-              <img src="${asset('main.jpg')}" alt="平凡的偉人--周榮富" loading="eager"
-                   onerror="this.parentElement.innerHTML='<div class=&quot;img-fallback&quot; style=&quot;min-height:240px;&quot;><span>圖片載入失敗</span><span>${esc(asset('main.jpg'))}</span></div>'" />
             </div>
           </div>
 
@@ -2422,8 +2589,8 @@
             </div>
             <button type="button" class="quick-card" style="width:100%;" data-nav="12-activity">
               <span class="quick-card-num">10-1/10-1.HTM</span>
-              <span class="quick-card-title">活動記錄照片（共 32 張）→</span>
-              <span class="quick-card-meta">包含孫鳳堂、新莊國小、金水堂、老街慈佑宮、廣福宮實地走訪與上網製作網頁紀錄</span>
+              <span class="quick-card-title">活動紀錄照片（共 32 張）→</span>
+              <span class="quick-card-meta">包含孫鳳堂、新莊國小、金水堂、老街慈祐宮、廣福宮實地走訪與上網製作網頁紀錄</span>
             </button>
           `;
         } else {
@@ -2491,7 +2658,7 @@
         GALLERIES['nar_visit'] = [
           { thumb: '10-1/10-01_tm1.JPG', full: '10-1/10-01.JPG', caption: '孫鳳堂' },
           { thumb: '10-1/10-08_tm1.JPG', full: '10-1/10-08.JPG', caption: '新莊國小' },
-          { thumb: '10-1/10-16_tm.JPG', full: '10-1/10-16.JPG', caption: '慈佑宮' },
+          { thumb: '10-1/10-16_tm.JPG', full: '10-1/10-16.JPG', caption: '慈祐宮' },
           { thumb: '10-1/10-23_tm.JPG', full: '10-1/10-23.JPG', caption: '鹹光餅' }
         ];
 
@@ -2605,7 +2772,7 @@
           { route: '11-s1', title: '11 舞台劇', text: '人間至情 大地至真 ' + STAGE_SCENES.map(s => s.title + ' ' + s.photos.map(p => p.caption).join(' ')).join(' ') },
           { route: '12-team', title: '12 製作團隊', text: '蔡慶耀 陳忠建 歐展嘉 余奕霈 陳世宏 劉松洵 沈信弘 歐懿慧 周杰倫 5566 李連杰' },
           { route: '12-activity', title: '12 活動紀錄照片 (32張)', text: ACTIVITY_PHOTOS_ALL.map(p => p.caption).join(' ') },
-          { route: 'narrative', title: '網界博覽會簡報檔', text: '武嶗灣平原 興直堡 一府二鹿三新莊 PhotoImact Namo4.0 LeapFTP t369@mail.lfes.tpc.edu.tw 慈佑宮 鹹光餅' }
+          { route: 'narrative', title: '網界博覽會簡報檔', text: '武嶗灣平原 興直堡 一府二鹿三新莊 PhotoImact Namo4.0 LeapFTP t369@mail.lfes.tpc.edu.tw 慈祐宮 鹹光餅' }
         ];
         return docs;
       }
