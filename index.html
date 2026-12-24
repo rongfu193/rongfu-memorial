@@ -1688,16 +1688,18 @@
       }
 
       function renderPhotoCard(item, galleryKey, idx, options = {}) {
-        const thumbUrl = asset(item.thumb || item.full);
-        const fbUrls = [
-          ...(item.fallbacks || []).map(p => asset(p)),
-          ...(item.full && item.full !== item.thumb ? [asset(item.full)] : [])
-        ].filter(Boolean);
+        // 優先直接載入高解析度原圖，僅在原圖載入失敗時依序退回縮圖與其他備援路徑
+        const primaryPath = item.full || item.thumb;
+        const primaryUrl = asset(primaryPath);
+        const fbUrls = [...new Set([
+          ...(item.thumb && item.thumb !== primaryPath ? [item.thumb] : []),
+          ...(item.fallbacks || [])
+        ].filter(Boolean))].map(p => asset(p));
         const wrapCls = options.matte ? 'photo-thumb-wrap matte' : 'photo-thumb-wrap';
         return `
           <button type="button" class="photo-card" data-lb-group="${esc(galleryKey)}" data-lb-idx="${idx}" aria-label="${item.caption ? '檢視圖片：' + esc(item.caption) : '放大檢視圖片'}">
             <div class="${wrapCls}">
-              <img src="${thumbUrl}" alt="${esc(item.caption || '典藏圖片')}" loading="lazy"
+              <img src="${primaryUrl}" alt="${esc(item.caption || '典藏圖片')}" loading="lazy" decoding="async"
                    data-fallbacks="${esc(fbUrls.join(','))}"
                    onerror="handleImgFallback(this)" />
             </div>
@@ -2168,18 +2170,23 @@
         } else {
           GALLERIES['07_cards'] = THANKS_CARDS.map(c => ({ thumb: c.thumb, full: c.full, caption: `${c.text} —— ${c.sign}` }));
           body = `
-            ${THANKS_CARDS.map((c, idx) => `
+            ${THANKS_CARDS.map((c, idx) => {
+              const primaryPath = c.full || c.thumb;
+              const fbUrl = c.thumb && c.thumb !== primaryPath ? asset(c.thumb) : '';
+              return `
               <article class="thanks-card">
                 <div class="thanks-card-img" data-lb-group="07_cards" data-lb-idx="${idx}" role="button" tabindex="0">
-                  <img src="${asset(c.thumb)}" alt="${esc(c.sign)}" loading="lazy"
-                       onerror="this.parentElement.innerHTML='<div class=&quot;img-fallback&quot;><span>圖片載入失敗</span><span>${esc(asset(c.thumb))}</span></div>'" />
+                  <img src="${asset(primaryPath)}" alt="${esc(c.sign)}" loading="lazy" decoding="async"
+                       data-fallbacks="${esc(fbUrl)}"
+                       onerror="handleImgFallback(this)" />
                 </div>
                 <div>
                   <p style="line-height:1.85;">${esc(c.text)}</p>
                   <div class="thanks-card-sign">${esc(c.sign)}</div>
                 </div>
               </article>
-            `).join('')}
+            `;
+            }).join('')}
           `;
         }
 
