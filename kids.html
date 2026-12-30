@@ -294,6 +294,31 @@
     .lb-btn{min-width:0;flex:1;padding:12px 6px;font-size:17px}
     .lb-controls{width:100%}
   }
+  /* 舞台劇影片：站內大播放器（不開新分頁）。原影片解析度低，
+     播放器寬度放大到 min(96vw,1280px)，約為新分頁小畫面的兩倍以上；
+     object-fit:contain 保持比例、不裁切 */
+  .video-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--teal);color:#FFFFFF;font-weight:900;font-size:18px;line-height:1.45;padding:12px 16px;text-align:left}
+  .video-btn:hover{background:var(--teal-deep)}
+  .video-btn + .video-btn{margin-top:10px}
+  @media (prefers-color-scheme:dark){.video-btn{color:#12211B}.video-btn:hover{background:var(--teal-deep)}}
+  .video-lightbox{position:fixed;inset:0;z-index:110;background:#101711;display:flex;align-items:center;justify-content:center;padding:20px 2vw calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .video-lightbox[hidden]{display:none!important}
+  .vlb-inner{width:min(96vw,1280px);display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0}
+  .vlb-title{margin:0;color:#FAF6EC;font-family:"Noto Serif TC",serif;font-size:clamp(24px,3.6vw,36px);line-height:1.35;text-align:center}
+  .vlb-count{margin:-6px 0 0;color:#C9BFA6;font-size:16px;font-weight:700;line-height:1.4}
+  .vlb-video{width:min(96vw,1280px);max-width:100%;height:auto;aspect-ratio:4/3;max-height:min(86vh,calc(100dvh - 225px));object-fit:contain;background:#000000;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .vlb-error{margin:0;color:#FAF6EC;font-size:18px;font-weight:800;line-height:1.6;text-align:center}
+  .vlb-error a{color:var(--gold)}
+  .vlb-controls{justify-content:center}
+  @media (max-width:640px){
+    .video-lightbox{padding:14px 0 calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .vlb-inner{width:100%}
+    .vlb-title{padding-inline:16px}
+    .vlb-video{width:100%;border-radius:0;max-height:min(86vh,calc(100dvh - 255px))}
+    .vlb-error{padding-inline:16px}
+    .vlb-controls{display:grid;grid-template-columns:1fr 1fr;width:100%;padding-inline:12px;gap:10px}
+    .vlb-controls .lb-btn{min-width:0;padding:12px 6px;font-size:17px}
+  }
   /* 修復對照 */
   .compare{position:relative;border-radius:24px;overflow:hidden;border:1.5px solid var(--line);aspect-ratio:4/3;background:var(--photo-mat)}
   .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -431,7 +456,7 @@
   @media print{
     /* 只印選定的那一張（證書／感恩卡）：頁首、章節標題、導覽、按鈕、頁尾全部
        display:none 不留佔位，避免多印一張標題頁；版面容器全部歸零、不留 grid 欄寬 */
-    .topbar,footer,.back-btn,.chapter-head,.story-nav,.article-nav,.print-row,.diy-form,.quiz,.block .hint,.lightbox,.zoom-badge{display:none!important}
+    .topbar,footer,.back-btn,.chapter-head,.story-nav,.article-nav,.print-row,.diy-form,.quiz,.block .hint,.lightbox,.video-lightbox,.zoom-badge{display:none!important}
     html,body{margin:0!important;padding:0!important;height:auto!important;background:#fff}
     main{padding:0}
     .wrap{width:100%}
@@ -698,11 +723,25 @@
   </div>
 </div>
 
+<div class="video-lightbox" id="video-lightbox" role="dialog" aria-modal="true" aria-label="舞台劇影片播放器" hidden>
+  <div class="vlb-inner">
+    <h2 class="vlb-title" id="vlb-title"></h2>
+    <p class="vlb-count" id="vlb-count"></p>
+    <video class="vlb-video" id="vlb-video" controls playsinline preload="metadata"></video>
+    <p class="vlb-error" id="vlb-error" hidden>這支影片現在載入不到，可以先看劇照，或到<a href="./index.html" target="_blank" rel="noopener noreferrer">典藏版</a>看舞台劇。</p>
+    <div class="lb-controls vlb-controls">
+      <button type="button" class="lb-btn" id="vlb-prev">← 上一幕</button>
+      <button type="button" class="lb-btn" id="vlb-full">全螢幕 ⛶</button>
+      <button type="button" class="lb-btn lb-close" id="vlb-close">關閉 ✕</button>
+      <button type="button" class="lb-btn" id="vlb-next">下一幕 →</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
   var ARCHIVE = "./index.html";
-  var ORIG = "./";
 
   var CHAPTERS = [
     { id:"life", num:"一", icon:"i-book", title:"認識周爺爺",
@@ -882,7 +921,7 @@
     { title:"舞台劇：學長姐演給你看",
       question:"1999 年 3 月 20 日晚上，榮富國小的師生在新莊藝文活動中心，演出兒童劇《人間至情 大地至真》，把周爺爺的故事搬上舞台。周爺爺本人就坐在台下看！",
       paragraphs:[
-        "這齣戲一共有六幕：求學過程、上學途中把雨衣當成鬼的趣事、結婚、上班受賞識、榮富創校典禮，還有謝幕。點下面的影片連結，可以到原站看當年的演出。"
+        "這齣戲一共有六幕：求學過程、上學途中把雨衣當成鬼的趣事、結婚、上班受賞識、榮富創校典禮，還有謝幕。點下面的影片，就能在這一頁放大看當年的演出。"
       ],
       scenes:[
         {n:"第一幕", t:"周榮富的求學過程", img:"./11/01/09.jpg", cap:"賣油條", videos:[["序曲","asf/11show-1.mp4"],["周榮富的求學過程","asf/11show-2.mp4"]]},
@@ -1278,6 +1317,70 @@
     if (Math.abs(dx) > 45) lbShow(lbIdx + (dx < 0 ? 1 : -1));
   }, {passive:true});
 
+  /* ---------- 舞台劇影片播放器：站內大畫面，不開新分頁 ---------- */
+  var vlbItems = [], vlbIdx = 0, vlbLastFocus = null;
+  var vlbEl = document.getElementById("video-lightbox");
+  var vlbVideo = document.getElementById("vlb-video");
+  function vlbPlay(){
+    var p = vlbVideo.play();
+    if (p && p.catch) p.catch(function(){ /* 瀏覽器擋自動播放時，留給小朋友自己按播放鍵 */ });
+  }
+  function vlbShow(i){
+    if (!vlbItems.length) return;
+    vlbIdx = (i + vlbItems.length) % vlbItems.length;
+    var item = vlbItems[vlbIdx];
+    document.getElementById("vlb-title").textContent = item.title;
+    document.getElementById("vlb-count").textContent =
+      "第 " + (vlbIdx+1) + " 支／共 " + vlbItems.length + " 支";
+    document.getElementById("vlb-error").hidden = true;
+    vlbVideo.setAttribute("aria-label", "舞台劇影片：" + item.title);
+    vlbVideo.src = item.src;
+    vlbVideo.load();
+    vlbPlay();
+  }
+  function openVideoPlayer(items, idx){
+    vlbItems = items;
+    vlbLastFocus = document.activeElement;
+    vlbEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    vlbShow(idx || 0);
+    document.getElementById("vlb-close").focus();
+  }
+  function closeVideoPlayer(){
+    vlbVideo.pause();
+    vlbVideo.removeAttribute("src");
+    vlbVideo.load(); /* 停止下載與播放 */
+    vlbEl.hidden = true;
+    document.body.style.overflow = "";
+    if (vlbLastFocus && vlbLastFocus.focus) vlbLastFocus.focus();
+  }
+  document.getElementById("vlb-close").addEventListener("click", closeVideoPlayer);
+  document.getElementById("vlb-prev").addEventListener("click", function(){ vlbShow(vlbIdx-1); });
+  document.getElementById("vlb-next").addEventListener("click", function(){ vlbShow(vlbIdx+1); });
+  document.getElementById("vlb-full").addEventListener("click", function(){
+    if (vlbVideo.requestFullscreen){
+      var fp = vlbVideo.requestFullscreen();
+      if (fp && fp.catch) fp.catch(function(){});
+    } else if (vlbVideo.webkitEnterFullscreen) vlbVideo.webkitEnterFullscreen();
+  });
+  vlbEl.addEventListener("click", function(ev){ if (ev.target === vlbEl) closeVideoPlayer(); });
+  document.addEventListener("keydown", function(ev){
+    if (vlbEl.hidden) return;
+    if (ev.key === "Escape") closeVideoPlayer();
+  });
+  vlbVideo.addEventListener("error", function(){
+    if (!vlbEl.hidden && vlbVideo.getAttribute("src"))
+      document.getElementById("vlb-error").hidden = false;
+  }, true);
+  function bindVideoButtons(root, items){
+    var btns = root.querySelectorAll("[data-video-idx]");
+    for (var i=0;i<btns.length;i++) (function(btn){
+      btn.addEventListener("click", function(){
+        openVideoPlayer(items, parseInt(btn.getAttribute("data-video-idx"),10));
+      });
+    })(btns[i]);
+  }
+
   var ZOOM_BADGE = '<span class="zoom-badge" aria-hidden="true"><svg><use href="#i-zoom"></use></svg>放大</span>';
   /* 把 root 裡標了 data-zoom 的照片包成放大按鈕；同一區的照片可以左右切換 */
   function bindZoomables(root){
@@ -1408,15 +1511,25 @@
       return '<div class="secret"><h3><b>'+(i+1)+'</b>'+esc(sec[0])+'</h3><p>'+esc(sec[1])+'</p></div>';
     }).join("") + '</div>';
     var scenes = "";
-    if (s.scenes) scenes = '<div class="card-grid">' + s.scenes.map(function(sc){
-      var vids = sc.videos.length
-        ? sc.videos.map(function(v){
-            return '<a href="'+ORIG+v[1]+'" target="_blank" rel="noopener noreferrer">▶ 看影片：'+esc(v[0])+' ↗</a>';
-          }).join("<br>")
-        : '<span>這一幕沒有影片，看劇照就好。</span>';
-      return '<div class="mini-card"><img src="'+sc.img+'" data-zoom data-full="'+sc.img+'" data-cap="'+esc(sc.n+"："+sc.t+"（劇照："+sc.cap+"）")+'" alt="舞台劇劇照：'+esc(sc.cap)+'" loading="lazy">' +
-        '<div class="body"><h4>'+esc(sc.n)+'：'+esc(sc.t)+'</h4><p>劇照：'+esc(sc.cap)+'</p><p>'+vids+'</p></div></div>';
-    }).join("") + '</div><p class="hint" style="margin-top:14px;color:var(--ink-soft)">影片連結到原站播放；如果連不上，可以到<a href="'+ARCHIVE+'" target="_blank" rel="noopener noreferrer">典藏版</a>看舞台劇六幕、72 張劇照。</p>';
+    var sceneVideos = [];
+    if (s.scenes){
+      /* 六支影片依幕次排成一列，播放器裡可以上一幕／下一幕切換 */
+      s.scenes.forEach(function(sc){
+        sc.videos.forEach(function(v){
+          sceneVideos.push({src:v[1], title:sc.n+"："+v[0]});
+        });
+      });
+      var videoCounter = 0;
+      scenes = '<div class="card-grid">' + s.scenes.map(function(sc){
+        var vids = sc.videos.length
+          ? sc.videos.map(function(v){
+              return '<button type="button" class="video-btn" data-video-idx="'+(videoCounter++)+'" aria-label="放大播放影片：'+esc(sc.n+"："+v[0])+'">▶ 看影片：'+esc(v[0])+'</button>';
+            }).join("")
+          : '<span>這一幕沒有影片，看劇照就好。</span>';
+        return '<div class="mini-card"><img src="'+sc.img+'" data-zoom data-full="'+sc.img+'" data-cap="'+esc(sc.n+"："+sc.t+"（劇照："+sc.cap+"）")+'" alt="舞台劇劇照：'+esc(sc.cap)+'" loading="lazy">' +
+          '<div class="body"><h4>'+esc(sc.n)+'：'+esc(sc.t)+'</h4><p>劇照：'+esc(sc.cap)+'</p><div>'+vids+'</div></div></div>';
+      }).join("") + '</div>';
+    }
     art.innerHTML =
       headHtml(ch, ch.title+"・第 "+(idx+1)+" 篇", s.title, s.question) +
       photosHtml(s.photos) +
@@ -1428,6 +1541,7 @@
     bindVocab(art, s.vocab);
     if (s.quiz) bindQuiz(art, s.quiz, ch.id);
     bindZoomables(art);
+    bindVideoButtons(art, sceneVideos);
     bindArticleNav(art);
   }
 
