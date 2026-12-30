@@ -1102,10 +1102,11 @@
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-primary);
+      text-decoration: none;
       transition: all var(--transition);
     }
 
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
@@ -1114,6 +1115,7 @@
     .btn-primary:hover {
       background: var(--accent-hover);
       color: #FFFFFF;
+      text-decoration: none;
     }
 
     /* 搜尋結果頁 */
@@ -2506,9 +2508,14 @@
         const activeScene = STAGE_SCENES.find(s => s.id === sub) || STAGE_SCENES[0];
         return `
           ${renderPageHeader('11 · STAGE DRAMA', '11 舞台劇（6 部影片、72 張劇照）', activeScene.orig)}
-          <div class="notice-banner">
-            <strong class="serif">人間至情 大地至真</strong>（生命原始的驚蟄兒童劇）<br>
-            由榮富師生共同演出，地點新莊市藝文活動中心，八十八年三月二十日晚上７：００
+          <div class="notice-banner" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <div>
+              <strong class="serif">人間至情 大地至真</strong>（生命原始的驚蟄兒童劇）<br>
+              由榮富師生共同演出，地點新莊市藝文活動中心，八十八年三月二十日晚上７：００
+            </div>
+            <a class="btn btn-primary" style="white-space:nowrap;" href="https://youtu.be/wjtE1gv3kO8?si=6BfpDTs8vkLoTz91" target="_blank" rel="noopener noreferrer">
+              ▶ 觀賞舞台劇精華版 ↗
+            </a>
           </div>
           <div class="sub-tabs">
             ${STAGE_SCENES.map(s => `<button type="button" class="sub-tab ${s.id === activeScene.id ? 'active' : ''}" data-nav="11-${esc(s.id)}">${esc(s.title)}</button>`).join('')}
@@ -2772,7 +2779,7 @@
           { route: '08', title: '08 歷任校長感恩詞', text: '謝蕙如 企業家菩薩心 響和嘉聲 陳鸞嬌 定期儲金 洛杉機 張瑞寶 菩提仁愛之家 感恩曲 陳百川 愛人勝已 黌宮巍然' },
           { route: '09', title: '09 生活小故事與動畫', text: '雷公散 渡船 腳踏車 偷吃便當 雪公老師 95歲' },
           { route: '10-c1', title: '10 剪報資料', text: CLIPS_GROUPS.map(g => g.items.map(i => i.caption).join(' ')).join(' ') },
-          { route: '11-s1', title: '11 舞台劇', text: '人間至情 大地至真 ' + STAGE_SCENES.map(s => s.title + ' ' + s.photos.map(p => p.caption).join(' ')).join(' ') },
+          { route: '11-s1', title: '11 舞台劇', text: '人間至情 大地至真 舞台劇精華版 ' + STAGE_SCENES.map(s => s.title + ' ' + s.photos.map(p => p.caption).join(' ')).join(' ') },
           { route: '12-team', title: '12 製作團隊', text: '蔡慶耀 陳忠建 歐展嘉 余奕霈 陳世宏 劉松洵 沈信弘 歐懿慧 周杰倫 5566 李連杰' },
           { route: '12-activity', title: '12 活動紀錄照片 (32張)', text: ACTIVITY_PHOTOS_ALL.map(p => p.caption).join(' ') },
           { route: 'narrative', title: '網界博覽會簡報檔', text: '武嶗灣平原 興直堡 一府二鹿三新莊 PhotoImact Namo4.0 LeapFTP t369@mail.lfes.tpc.edu.tw 慈祐宮 鹹光餅' }
