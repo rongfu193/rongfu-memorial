@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>周榮富爺爺的故事｜兒童版</title>
 <style>
   :root{
-    color-scheme: light dark;
+    color-scheme: light;
     --bg:#FAF6EC; --bg-soft:#F1E7CF; --surface:#FFFDF7; --surface-2:#F7F0DE;
     --ink:#3B2F2F; --ink-soft:#6E5F52; --line:#E3D5B8;
     --teal:#2F5D50; --teal-deep:#1F4438; --teal-soft:#DCE9DF;
@@ -16,16 +16,6 @@
     --gold:#E3B341; --gold-ink:#8A5E0B; --gold-line:#C99A2E; --gold-soft:#FAEFD2; --photo-mat:#F3EBD7;
     --shadow:0 18px 45px rgba(47,93,80,.16); --shadow-sm:0 8px 24px rgba(47,93,80,.11);
     --radius:26px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#171F1A; --bg-soft:#1F2B22; --surface:#26332B; --surface-2:#2E3D33;
-      --ink:#F3ECDC; --ink-soft:#C9BFA6; --line:#3E5244;
-      --teal:#86BFA9; --teal-deep:#A9D6C2; --teal-soft:#2A4238;
-      --seal:#E3B341; --seal-ink:#F0CD7A; --seal-soft:#4A3D1E;
-      --gold:#E3B341; --gold-ink:#F0CD7A; --gold-line:#C99A2E; --gold-soft:#40361C; --photo-mat:#2A352C;
-      --shadow:0 18px 45px rgba(0,0,0,.35); --shadow-sm:0 8px 24px rgba(0,0,0,.28);
-    }
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -45,7 +35,6 @@
   .topbar-inner{min-height:72px;display:flex;align-items:center;gap:16px;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:12px;border:0;background:none;padding:8px 4px;text-align:left;font-weight:900;letter-spacing:.02em}
   .brand-mark{position:relative;width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:var(--seal);color:#3B2F2F;font-family:"Noto Serif TC",serif;font-size:22px;box-shadow:inset 0 0 0 3px rgba(59,47,47,.35)}
-  @media (prefers-color-scheme:dark){.brand-mark{color:#3B2F2F}}
   /* 校徽完整顯示、不裁切：contain 等比縮放；載入成功才顯示並去掉紅色圓底，
      載入失敗（例如預覽環境沒有 logo.png）退回「榮」字 */
   .brand-mark.has-logo{background:transparent;box-shadow:none;border-radius:0}
@@ -66,7 +55,6 @@
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:26px 0 42px}
   .hero h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(39px,5.6vw,66px);line-height:1.12;margin:0 0 20px;font-weight:900;white-space:nowrap}
   .hero h1 .name{color:var(--teal-deep);box-shadow:inset 0 -0.22em 0 var(--gold)}
-  @media (prefers-color-scheme:dark){.hero h1 .name{box-shadow:inset 0 -0.22em 0 #8A6A14}}
   .hero-lead{font-size:clamp(23px,3.4vw,32px);line-height:1.55;font-weight:900;margin:0 0 26px}
   .guide{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);margin-bottom:28px;position:relative}
   .guide::before{content:"";position:absolute;left:54px;bottom:-12px;width:22px;height:22px;background:var(--surface);border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:rotate(45deg)}
@@ -78,7 +66,6 @@
   .btn{border:0;border-radius:999px;min-height:58px;padding:13px 26px;font-weight:900;font-size:20px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .18s ease}
   .btn:hover{transform:translateY(-2px)}
   .btn-primary{background:var(--seal);color:#3B2F2F;box-shadow:0 12px 26px rgba(227,179,65,.38)}
-  @media (prefers-color-scheme:dark){.btn-primary{color:#12211B}}
   .btn-secondary{background:var(--surface);color:var(--teal-deep);border:2px solid var(--line)}
   .hero-photo{position:relative}
   .hero-photo figure{margin:0;background:var(--surface);border:1.5px solid var(--line);border-radius:34px;padding:14px;box-shadow:var(--shadow);transform:rotate(1.2deg)}
@@ -86,7 +73,6 @@
   .hero-photo figcaption{padding:14px 8px 4px;color:var(--ink-soft);font-size:17px;line-height:1.55}
   .hero-placeholder{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;background:var(--photo-mat);border:2px dashed var(--gold-line);border-radius:24px;padding:28px;color:var(--ink-soft);font-weight:800;font-size:18px;line-height:1.7}
   .stamp-banner{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--teal-deep);color:#FAF6EC;border-radius:var(--radius);padding:24px 28px;box-shadow:var(--shadow);margin:8px 0 48px}
-  @media (prefers-color-scheme:dark){.stamp-banner{background:#122A21;color:#F3ECDC}}
   .stamp-banner .big-seal{width:76px;height:76px;border-radius:50%;border:3px dashed rgba(255,248,236,.75);display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;transform:rotate(-8deg)}
   .stamp-banner h2{margin:0 0 4px;font-size:28px;line-height:1.35}
   .stamp-banner p{margin:0;font-size:19px;opacity:.92}
@@ -111,7 +97,6 @@
   .entrance p{margin:0;color:var(--ink-soft);font-size:18px;line-height:1.65;flex:1}
   .status{align-self:flex-start;border-radius:999px;padding:5px 14px;font-size:16px;font-weight:900;background:var(--teal-soft);color:var(--teal-deep)}
   .status.done{background:var(--seal);color:#3B2F2F}
-  @media (prefers-color-scheme:dark){.status.done{color:#3B2F2F}}
   .home-note{margin-top:38px;color:var(--ink-soft);font-size:17px;text-align:center}
   .home-note a{color:var(--teal-deep);font-weight:900}
   .back-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;min-height:52px;padding:10px 20px;font-weight:900;font-size:18px;display:inline-flex;gap:8px;align-items:center;margin-bottom:26px}
@@ -147,7 +132,6 @@
   .secret{background:var(--surface-2);border:1.5px solid var(--line);border-radius:22px;padding:20px 22px}
   .secret h3{margin:0 0 8px;font-size:21px;line-height:1.5;color:var(--teal-deep)}
   .secret h3 b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--seal);color:#3B2F2F;font-family:"Noto Serif TC",serif;margin-right:8px;vertical-align:-6px}
-  @media (prefers-color-scheme:dark){.secret h3 b{color:#3B2F2F}}
   .secret p{margin:0;font-size:19px;line-height:1.8}
   .block{margin-top:38px}
   .block h3{font-size:25px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
@@ -156,7 +140,6 @@
   .vocab-grid{display:flex;flex-wrap:wrap;gap:12px}
   .vocab{border:2px solid var(--teal);background:var(--surface);color:var(--teal-deep);border-radius:999px;min-height:54px;padding:10px 22px;font-weight:900;font-size:19px}
   .vocab[aria-expanded="true"]{background:var(--teal);color:#FFFFFF}
-  @media (prefers-color-scheme:dark){.vocab[aria-expanded="true"]{color:#12211B}}
   .vocab-panel{display:none;margin-top:16px;background:var(--teal-soft);border-radius:20px;padding:18px 22px;font-size:20px;line-height:1.75}
   .vocab-panel.open{display:block}
   .vocab-panel strong{color:var(--teal-deep)}
@@ -203,12 +186,9 @@
   .tn-zoom svg{width:18px;height:18px}
   .tn-zoom:hover{background:rgba(38,32,24,.95)}
   .tn-era{position:absolute;top:18px;left:18px;background:var(--seal);color:#3B2F2F;border-radius:999px;padding:7px 18px;font-size:18px;font-weight:900;line-height:1.4;transform:rotate(-4deg)}
-  @media (prefers-color-scheme:dark){.tn-era{color:#3B2F2F}}
   .tn-era.is-now{background:var(--teal);color:#FFFFFF}
-  @media (prefers-color-scheme:dark){.tn-era.is-now{color:#12211B}}
   .tn-choose{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--teal);color:#FFFFFF;font-size:19px;font-weight:900;padding:12px 16px;line-height:1.45}
   .tn-choose:hover{background:var(--teal-deep)}
-  @media (prefers-color-scheme:dark){.tn-choose{color:#12211B}.tn-choose:hover{background:var(--teal-deep)}}
   .tn-option.correct{border-color:var(--teal);background:var(--teal-soft)}
   .tn-option.is-now{border-color:var(--gold-line)}
   .tn-option.wrong{border-color:var(--seal-ink)}
@@ -235,14 +215,12 @@
   .earned-stamp{display:none;align-items:center;gap:16px;margin-top:18px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:16px 20px}
   .earned-stamp.show{display:flex}
   .earned-stamp .seal{width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:var(--seal);color:#3B2F2F;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;line-height:1.3;text-align:center;transform:rotate(-9deg);box-shadow:inset 0 0 0 3px rgba(59,47,47,.35)}
-  @media (prefers-color-scheme:dark){.earned-stamp .seal{color:#3B2F2F}}
   .earned-stamp p{margin:0;font-size:19px;font-weight:800}
   .article-nav{display:flex;justify-content:space-between;gap:14px;margin-top:42px;flex-wrap:wrap}
   /* 時光隧道 */
   .year-chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 20px}
   .year-chip{border:2px solid var(--line);background:var(--surface-2);border-radius:999px;min-height:52px;padding:8px 18px;font-weight:900;font-size:19px}
   .year-chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#FFFFFF}
-  @media (prefers-color-scheme:dark){.year-chip[aria-pressed="true"]{color:#12211B}}
   .year-chip.star{border-color:var(--gold-line)}
   input[type="range"].time-range{width:100%;height:52px;accent-color:var(--teal);cursor:pointer}
   .time-card{background:var(--surface-2);border:1.5px solid var(--line);border-radius:26px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
@@ -268,7 +246,6 @@
   .flip-face .cap{display:block;padding:12px 16px;font-size:17.5px;font-weight:800;line-height:1.55;flex:1}
   .flip-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;background:var(--teal);color:#FFFFFF;font-size:19px;font-weight:900;padding:12px 16px}
   .flip-btn:hover{background:var(--teal-deep)}
-  @media (prefers-color-scheme:dark){.flip-btn{color:#12211B}.flip-btn:hover{background:var(--teal-deep)}}
   .flip-back{transform:rotateY(180deg);background:var(--teal-soft);padding:22px 22px 0}
   .flip-back .story{display:block;font-size:20px;line-height:1.8;font-weight:700;margin:0}
   .flip-back .cap2{display:block;margin:14px 0 18px;color:var(--ink-soft);font-size:16px;flex:1}
@@ -300,20 +277,19 @@
   .video-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--teal);color:#FFFFFF;font-weight:900;font-size:18px;line-height:1.45;padding:12px 16px;text-align:left}
   .video-btn:hover{background:var(--teal-deep)}
   .video-btn + .video-btn{margin-top:10px}
-  @media (prefers-color-scheme:dark){.video-btn{color:#12211B}.video-btn:hover{background:var(--teal-deep)}}
-  /* 舞台劇精華版（YouTube 清晰版）：點縮圖才載入 iframe，不拖慢頁面 */
+  /* 舞台劇精華版：縮圖＋播放鈕，點擊才載入 YouTube 嵌入播放器（站內播放） */
   .yt-block{margin:4px 0 32px}
   .yt-block h3,.scenes-head{font-size:27px;line-height:1.4;margin:0 0 8px;color:var(--teal-deep)}
   .scenes-head{margin-bottom:16px}
   .yt-block>p{margin:0 0 16px;font-size:20px;line-height:1.75}
   .yt-frame{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#101711;border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
-  .yt-lite{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;display:block}
+  .yt-lite{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;display:block;cursor:pointer}
   .yt-lite img{width:100%;height:100%;object-fit:cover}
+  .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   .yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--seal);color:#3B2F2F;border:4px solid rgba(255,253,247,.9);display:grid;place-items:center;font-size:34px;line-height:1;padding-left:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .18s ease}
-  .yt-lite:hover .yt-play{transform:translate(-50%,-50%) scale(1.08)}
-  .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .yt-block>p.yt-link{margin:12px 0 0;font-size:16.5px}
-  .yt-link a{color:var(--teal-deep);font-weight:900}
+  .yt-lite:hover .yt-play,.yt-lite:focus-visible .yt-play{transform:translate(-50%,-50%) scale(1.08)}
+  .yt-block>p.yt-note{margin:12px 0 0;font-size:16.5px;color:var(--ink-soft)}
+  .yt-note a{color:var(--teal-deep);font-weight:700;text-underline-offset:3px}
   @media (max-width:640px){.yt-play{width:72px;height:72px;font-size:28px}.yt-frame{border-radius:18px}}
   .video-lightbox{position:fixed;inset:0;z-index:110;background:#101711;display:flex;align-items:center;justify-content:center;padding:20px 2vw calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .video-lightbox[hidden]{display:none!important}
@@ -1394,22 +1370,6 @@
       });
     })(btns[i]);
   }
-  /* YouTube 精華版：點縮圖才換成播放器（lite embed），不先載入 iframe */
-  function bindYtLite(root){
-    var btns = root.querySelectorAll("[data-yt-id]");
-    for (var i=0;i<btns.length;i++) (function(btn){
-      btn.addEventListener("click", function(){
-        var frame = btn.parentNode;
-        var iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-yt-id") + "?autoplay=1&rel=0";
-        iframe.title = "舞台劇精華版";
-        iframe.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
-        iframe.setAttribute("allowfullscreen", "");
-        frame.replaceChild(iframe, btn);
-      });
-    })(btns[i]);
-  }
-
   var ZOOM_BADGE = '<span class="zoom-badge" aria-hidden="true"><svg><use href="#i-zoom"></use></svg>放大</span>';
   /* 把 root 裡標了 data-zoom 的照片包成放大按鈕；同一區的照片可以左右切換 */
   function bindZoomables(root){
@@ -1551,10 +1511,10 @@
       var videoCounter = 0;
       /* 精華版在上、完整六幕在下：YouTube 清晰剪輯先看，完整版留著對照 */
       scenes = '<div class="yt-block"><h3>舞台劇精華版</h3>' +
-        '<div class="yt-frame"><button type="button" class="yt-lite" data-yt-id="wjtE1gv3kO8" aria-label="播放舞台劇精華版影片">' +
+        '<div class="yt-frame"><button type="button" class="yt-lite" aria-label="播放舞台劇精華版影片">' +
         '<img src="https://i.ytimg.com/vi/wjtE1gv3kO8/hqdefault.jpg" alt="舞台劇精華版影片縮圖" loading="lazy">' +
         '<span class="yt-play" aria-hidden="true">▶</span></button></div>' +
-        '<p class="yt-link"><a href="https://youtu.be/wjtE1gv3kO8" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></p></div>' +
+        '<p class="yt-note"><a href="https://youtu.be/wjtE1gv3kO8" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></p></div>' +
         '<h3 class="scenes-head">完整版六幕</h3>' +
         '<div class="card-grid">' + s.scenes.map(function(sc){
         var vids = sc.videos.length
@@ -1578,7 +1538,19 @@
     if (s.quiz) bindQuiz(art, s.quiz, ch.id);
     bindZoomables(art);
     bindVideoButtons(art, sceneVideos);
-    bindYtLite(art);
+    /* 精華版：點縮圖才載入 YouTube 播放器，避免一進頁面就連外站 */
+    var ytBtn = art.querySelector(".yt-lite");
+    if (ytBtn) ytBtn.addEventListener("click", function(){
+      var frame = ytBtn.parentNode;
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/wjtE1gv3kO8?autoplay=1&rel=0";
+      iframe.title = "舞台劇精華版";
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.innerHTML = "";
+      frame.appendChild(iframe);
+    });
     bindArticleNav(art);
   }
 
