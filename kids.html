@@ -301,6 +301,20 @@
   .video-btn:hover{background:var(--teal-deep)}
   .video-btn + .video-btn{margin-top:10px}
   @media (prefers-color-scheme:dark){.video-btn{color:#12211B}.video-btn:hover{background:var(--teal-deep)}}
+  /* 舞台劇精華版（YouTube 清晰版）：點縮圖才載入 iframe，不拖慢頁面 */
+  .yt-block{margin:4px 0 32px}
+  .yt-block h3,.scenes-head{font-size:27px;line-height:1.4;margin:0 0 8px;color:var(--teal-deep)}
+  .scenes-head{margin-bottom:16px}
+  .yt-block>p{margin:0 0 16px;font-size:20px;line-height:1.75}
+  .yt-frame{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#101711;border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
+  .yt-lite{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;display:block}
+  .yt-lite img{width:100%;height:100%;object-fit:cover}
+  .yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--seal);color:#3B2F2F;border:4px solid rgba(255,253,247,.9);display:grid;place-items:center;font-size:34px;line-height:1;padding-left:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .18s ease}
+  .yt-lite:hover .yt-play{transform:translate(-50%,-50%) scale(1.08)}
+  .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .yt-block>p.yt-link{margin:12px 0 0;font-size:16.5px}
+  .yt-link a{color:var(--teal-deep);font-weight:900}
+  @media (max-width:640px){.yt-play{width:72px;height:72px;font-size:28px}.yt-frame{border-radius:18px}}
   .video-lightbox{position:fixed;inset:0;z-index:110;background:#101711;display:flex;align-items:center;justify-content:center;padding:20px 2vw calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .video-lightbox[hidden]{display:none!important}
   .vlb-inner{width:min(96vw,1280px);display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0}
@@ -1380,6 +1394,21 @@
       });
     })(btns[i]);
   }
+  /* YouTube 精華版：點縮圖才換成播放器（lite embed），不先載入 iframe */
+  function bindYtLite(root){
+    var btns = root.querySelectorAll("[data-yt-id]");
+    for (var i=0;i<btns.length;i++) (function(btn){
+      btn.addEventListener("click", function(){
+        var frame = btn.parentNode;
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-yt-id") + "?autoplay=1&rel=0";
+        iframe.title = "舞台劇精華版";
+        iframe.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
+        iframe.setAttribute("allowfullscreen", "");
+        frame.replaceChild(iframe, btn);
+      });
+    })(btns[i]);
+  }
 
   var ZOOM_BADGE = '<span class="zoom-badge" aria-hidden="true"><svg><use href="#i-zoom"></use></svg>放大</span>';
   /* 把 root 裡標了 data-zoom 的照片包成放大按鈕；同一區的照片可以左右切換 */
@@ -1520,7 +1549,14 @@
         });
       });
       var videoCounter = 0;
-      scenes = '<div class="card-grid">' + s.scenes.map(function(sc){
+      /* 精華版在上、完整六幕在下：YouTube 清晰剪輯先看，完整版留著對照 */
+      scenes = '<div class="yt-block"><h3>舞台劇精華版</h3>' +
+        '<div class="yt-frame"><button type="button" class="yt-lite" data-yt-id="wjtE1gv3kO8" aria-label="播放舞台劇精華版影片">' +
+        '<img src="https://i.ytimg.com/vi/wjtE1gv3kO8/hqdefault.jpg" alt="舞台劇精華版影片縮圖" loading="lazy">' +
+        '<span class="yt-play" aria-hidden="true">▶</span></button></div>' +
+        '<p class="yt-link"><a href="https://youtu.be/wjtE1gv3kO8" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></p></div>' +
+        '<h3 class="scenes-head">完整版六幕</h3>' +
+        '<div class="card-grid">' + s.scenes.map(function(sc){
         var vids = sc.videos.length
           ? sc.videos.map(function(v){
               return '<button type="button" class="video-btn" data-video-idx="'+(videoCounter++)+'" aria-label="放大播放影片：'+esc(sc.n+"："+v[0])+'">▶ 看影片：'+esc(v[0])+'</button>';
@@ -1542,6 +1578,7 @@
     if (s.quiz) bindQuiz(art, s.quiz, ch.id);
     bindZoomables(art);
     bindVideoButtons(art, sceneVideos);
+    bindYtLite(art);
     bindArticleNav(art);
   }
 
