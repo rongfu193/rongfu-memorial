@@ -14,6 +14,13 @@
     --teal:#2F5D50; --teal-deep:#1F4438; --teal-soft:#DCE9DF;
     --seal:#E3B341; --seal-ink:#8A5E0B; --seal-soft:#F1DFAE;
     --gold:#E3B341; --gold-ink:#8A5E0B; --gold-line:#C99A2E; --gold-soft:#FAEFD2; --photo-mat:#F3EBD7;
+    /* 六章六色：一綠 二藍 三金黃 四珊瑚紅 五紫 六粉紅 */
+    --ch1-soft:#DCE9DF; --ch1-ink:#1F4438;
+    --ch2-soft:#D9E7F5; --ch2-ink:#2A5A8C;
+    --ch3-soft:#FAEFD2; --ch3-ink:#8A5E0B;
+    --ch4-soft:#F8D9CB; --ch4-ink:#A34A2E;
+    --ch5-soft:#E5DEF3; --ch5-ink:#5C488C;
+    --ch6-soft:#F8D7E4; --ch6-ink:#9C3D63;
     --shadow:0 18px 45px rgba(47,93,80,.16); --shadow-sm:0 8px 24px rgba(47,93,80,.11);
     --radius:26px;
   }
@@ -88,10 +95,12 @@
   .entrance-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .entrance-icon{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-deep)}
   .entrance-icon svg{width:36px;height:36px}
-  .entrance:nth-child(2) .entrance-icon{background:var(--gold-soft);color:var(--gold-ink)}
-  .entrance:nth-child(3) .entrance-icon{background:var(--seal-soft);color:var(--seal-ink)}
-  .entrance:nth-child(5) .entrance-icon{background:var(--gold-soft);color:var(--gold-ink)}
-  .entrance:nth-child(6) .entrance-icon{background:var(--seal-soft);color:var(--seal-ink)}
+  .tone-1{background:var(--ch1-soft);color:var(--ch1-ink)}
+  .tone-2{background:var(--ch2-soft);color:var(--ch2-ink)}
+  .tone-3{background:var(--ch3-soft);color:var(--ch3-ink)}
+  .tone-4{background:var(--ch4-soft);color:var(--ch4-ink)}
+  .tone-5{background:var(--ch5-soft);color:var(--ch5-ink)}
+  .tone-6{background:var(--ch6-soft);color:var(--ch6-ink)}
   .entrance-num{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:900;color:var(--ink-soft)}
   .entrance h3{margin:0;font-size:27px;line-height:1.35}
   .entrance p{margin:0;color:var(--ink-soft);font-size:18px;line-height:1.65;flex:1}
@@ -101,6 +110,9 @@
   .home-note a{color:var(--teal-deep);font-weight:900}
   .back-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;min-height:52px;padding:10px 20px;font-weight:900;font-size:18px;display:inline-flex;gap:8px;align-items:center;margin-bottom:26px}
   .chapter-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:28px}
+  .chapter-head-main{display:flex;gap:18px;align-items:flex-start;min-width:0}
+  .chapter-icon{width:62px;height:62px;flex:0 0 62px;border-radius:20px;display:grid;place-items:center;margin-top:6px}
+  .chapter-icon svg{width:36px;height:36px}
   .chapter-head h1{font-family:"Noto Serif TC",serif;font-size:clamp(38px,6vw,58px);line-height:1.2;margin:0 0 10px}
   .chapter-head p{margin:0;color:var(--ink-soft);font-size:20px;max-width:42em}
   .progress-card{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:16px 20px;box-shadow:var(--shadow-sm);text-align:center;min-width:190px}
@@ -424,6 +436,9 @@
     .entrances{grid-template-columns:1fr}
     .entrance{min-height:0}
     .chapter-head{grid-template-columns:1fr}
+    .chapter-head-main{gap:14px}
+    .chapter-icon{width:54px;height:54px;flex-basis:54px;border-radius:18px;margin-top:2px}
+    .chapter-icon svg{width:31px;height:31px}
     .progress-card{text-align:left}
     .photos{grid-template-columns:1fr}
     .photos img{height:320px}
@@ -674,9 +689,12 @@
   <section class="view" id="view-chapter" aria-labelledby="chapter-title">
     <button class="back-btn" type="button" data-go="home">← 回首頁</button>
     <div class="chapter-head">
-      <div>
-        <h1 id="chapter-title" tabindex="-1"></h1>
-        <p id="chapter-desc"></p>
+      <div class="chapter-head-main">
+        <span class="chapter-icon tone-1" id="chapter-icon" aria-hidden="true"><svg><use id="chapter-icon-use" href="#i-book"></use></svg></span>
+        <div>
+          <h1 id="chapter-title" tabindex="-1"></h1>
+          <p id="chapter-desc"></p>
+        </div>
       </div>
       <div class="progress-card" aria-label="集章進度">
         <strong id="chapter-progress"></strong>
@@ -777,9 +795,9 @@
         "11 歲那年，他跟爸爸說：「我想讀書。我會繼續賣油條，自己賺學費。」爸爸這才答應讓他上學。",
         "上學以後，他每天天還沒亮就出門賣油條，風雨無阻。可是，他常常因此遲到，被老師罰站。他不敢說出原因，直到老師問了好幾次，他才小聲說出實話。",
         "老師聽了，眼淚都掉下來了。老師沒有罵他，反而請全校的家長多買他的油條。從那天起，他每天早上沿著街道，把油條放在一戶戶人家門口，一個星期再收一次錢——就像現在送報紙一樣！校長還送給他一頂遮陽帽，誇獎他是個努力又懂事的孩子。",
-        "這位老師，叫做徐耀棠。周爺爺一輩子都記得他。退休以後，每年的 6 月 17 日，他都留在家裡，靜靜地想念這位老師。"
+        "這位老師，叫做徐耀棠。老師這樣幫助他，周爺爺一輩子都記在心裡，長大後知恩圖報，也常常幫助需要的人、回饋鄉里。退休以後，每年的 6 月 17 日，他都留在家裡，靜靜地想念這位老師。"
       ],
-      vocab:[["天公仔子","周爺爺的生日是農曆正月初九，正好是天公的生日，所以大家這樣叫他。"],["風雨無阻","不管下雨還是颳風，都照樣去做。"],["知恩圖報","記得別人對你的好，以後想辦法回報。"]],
+      vocab:[["風雨無阻","不管下雨還是颳風，都照樣去做。"],["知恩圖報","知道別人對自己的好，心裡感謝，也用行動回報。"]],
       think:"如果你是周爺爺的同學，你會怎麼幫他？",
       quiz:{id:"life-0", q:"周爺爺幾歲開始賣油條？", options:["7 歲","11 歲","17 歲"], answer:0} },
     { title:"腳踏車經理",
@@ -835,7 +853,7 @@
         "他還很愛運動。退休後住在陽明山，每天半夜兩三點就起床散步，風雨無阻，從不間斷。",
         "晚年的周爺爺誠心念佛，心變得更寬和，連忘記帶東西也不生氣，只說「幸好念珠有帶」。"
       ],
-      vocab:[["取之於社會，用之於社會","錢是從社會賺來的，也要用回社會，幫助大家。"],["一藝","一種本領。"],["克勤克儉","又勤勞又節省。"]],
+      vocab:[["取之於社會，用之於社會","錢是從社會賺來的，也要用回社會，幫助大家。"],["一藝","一種本領。"],["寬和","待人寬容、和氣，不計較。"]],
       think:"「給子女千金，不如給子女一藝」，你同意嗎？",
       quiz:{id:"life-4", q:"周爺爺把錢分成幾份？", options:["一份","三份","五份"], answer:1} }
   ],
@@ -1157,7 +1175,7 @@
     grid.innerHTML = CHAPTERS.map(function(e,i){
       var done = chapterDone(e.id);
       return '<button type="button" class="entrance" data-entrance="'+i+'">' +
-        '<span class="entrance-top"><span class="entrance-icon" aria-hidden="true"><svg><use href="#'+e.icon+'"></use></svg></span>' +
+        '<span class="entrance-top"><span class="entrance-icon tone-'+(i+1)+'" aria-hidden="true"><svg><use href="#'+e.icon+'"></use></svg></span>' +
         '<span class="entrance-num">第'+e.num+'章</span></span>' +
         '<h3>'+esc(e.title)+'</h3><p>'+esc(e.card)+'</p>' +
         '<span class="status'+(done?" done":"")+'">'+(done?"● 已集到印章":"現在可讀")+'</span></button>';
@@ -1436,6 +1454,10 @@
     if (!ch) return;
     document.getElementById("chapter-title").textContent = ch.title;
     document.getElementById("chapter-desc").textContent = ch.desc;
+    var chIcon = document.getElementById("chapter-icon");
+    chIcon.hidden = false;
+    chIcon.className = "chapter-icon tone-" + (currentChapter + 1);
+    document.getElementById("chapter-icon-use").setAttribute("href", "#" + ch.icon);
     var p = chapterProgressText(ch);
     document.getElementById("chapter-progress").textContent =
       chapterDone(ch.id) ? "● 印章集到了" : "挑戰 "+p.done+"／"+p.total;
@@ -2020,6 +2042,7 @@
 
   /* ---------- 總挑戰與證書 ---------- */
   function renderFinal(){
+    document.getElementById("chapter-icon").hidden = true;
     document.getElementById("chapter-title").textContent = "總挑戰";
     document.getElementById("chapter-desc").textContent =
       "六枚印章集滿了！回答最後六題，全部答對，就能得到「榮富小小守護者」證書。";
